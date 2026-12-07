@@ -1,0 +1,359 @@
+{
+ "video": "${BASE_VIDEO}",
+ "keep_audio": "auto",
+ "cues": [
+  {
+   "t": 4.3,
+   "label": "riser x0.50",
+   "gain_db": -15.5,
+   "anchor": "peak",
+   "fade_in": 0.8,
+   "file": "${SFX_LIBRARY}/openverse/riser/ov_risers_horror_whooshes_tension_builder_1_4cb9dc5a.mp3",
+   "role": "riser"
+  },
+  {
+   "t": 4.35,
+   "label": "hit",
+   "_g": 1.0,
+   "gain_db": -7.5,
+   "highpass": 140,
+   "file": "${SFX_LIBRARY}/openverse/hit/ov_deep_cinematic_impact_4eefa3d1.mp3",
+   "role": "hit"
+  },
+  {
+   "t": 5.5,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -3.5,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_swosh_swoosh_whoosh_air_sound_free_high__f1dc6045.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 5.72,
+   "label": "pop",
+   "_g": 1.0,
+   "gain_db": -4.0,
+   "file": "${SFX_LIBRARY}/openverse/pop/ov_cartoon_pop_or_drip_784e2334.mp3",
+   "role": "cartoon"
+  },
+  {
+   "t": 8.43,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -3.5,
+   "pitch": -2,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_whoosh_1_34ba7605.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 8.47,
+   "label": "hit x0.60",
+   "_g": 0.6,
+   "gain_db": -5.5,
+   "pitch": -2,
+   "highpass": 140,
+   "file": "${SFX_LIBRARY}/openverse/hit/ov_thick_stamp_nosub_wav_3cbb075b.mp3",
+   "role": "hit"
+  },
+  {
+   "t": 9.63,
+   "label": "whoosh x0.70",
+   "_g": 0.7,
+   "gain_db": -6.6,
+   "pitch": 2,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_vs_short_whoosh_1_mp3_0984181c.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 11.0,
+   "label": "click x0.5 (pan settles on 1:400)",
+   "role": "click",
+   "g": 0.5,
+   "gain_db": -11,
+   "file": "${SFX_LIBRARY}/openverse/click/ov_button_click_641e51ef.mp3"
+  },
+  {
+   "t": 13.77,
+   "label": "hit x1.10",
+   "_g": 1.1,
+   "gain_db": -9,
+   "pitch": 0,
+   "highpass": 160,
+   "file": "${SFX_LIBRARY}/openverse/hit/ov_boom_impact_2_4c99d7d3.mp3",
+   "role": "hit"
+  },
+  {
+   "t": 13.78,
+   "label": "thump x0.90",
+   "_g": 0.9,
+   "gain_db": -2.9,
+   "max_dur": 1.6,
+   "fade_out": 0.35,
+   "file": "${SFX_LIBRARY}/openverse/foley/ov_heartbeat_ef8897b9.mp3",
+   "role": "foley"
+  },
+  {
+   "t": 18.97,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -3.5,
+   "pitch": -3,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_swish_4_176d7ceb.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 19.05,
+   "label": "glitch x0.60",
+   "_g": 0.6,
+   "gain_db": -9.4,
+   "file": "${SFX_LIBRARY}/openverse/glitch/ov_tv_click_on_or_off_flac_6d9ea51f.mp3",
+   "role": "glitch"
+  },
+  {
+   "t": 19.45,
+   "label": "coin x0.70",
+   "_g": 0.7,
+   "gain_db": -0.1,
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_insertcoin_wav_e71db078.mp3",
+   "role": "coin"
+  },
+  {
+   "t": 19.97,
+   "label": "coin x0.80",
+   "_g": 0.8,
+   "gain_db": 1.1,
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_money_collect_2_9a90b07f.mp3",
+   "role": "coin"
+  },
+  {
+   "t": 21.6,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -3.5,
+   "pitch": 1,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_hi_speed_electronic_whoosh_1_wav_7150994d.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 21.65,
+   "label": "coin x0.60",
+   "_g": 0.6,
+   "gain_db": -0.4,
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coin_dropped_ef74b76b.mp3",
+   "role": "coin"
+  },
+  {
+   "t": 24.57,
+   "label": "hit x0.50",
+   "_g": 0.5,
+   "gain_db": -9.5,
+   "pitch": 0,
+   "highpass": 150,
+   "file": "${SFX_LIBRARY}/openverse/hit/ov_stamp_bb6f404c.mp3",
+   "role": "hit"
+  },
+  {
+   "t": 25.7,
+   "label": "click",
+   "_g": 1.0,
+   "same_source": true,
+   "gain_db": 4.0,
+   "file": "${SFX_LIBRARY}/openverse/click/ov_arcade_button_1_click_sound_mp3_3c42f95c.mp3",
+   "role": "click"
+  },
+  {
+   "t": 26.93,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -3.5,
+   "pitch": -1,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_swipe_whoosh_b7ae7822.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 27.0,
+   "label": "click x0.80",
+   "_g": 0.8,
+   "same_source": true,
+   "gain_db": -0.9,
+   "file": "${SFX_LIBRARY}/openverse/click/ov_xbox_360_analogue_stick_click_3e0739ac.mp3",
+   "role": "click"
+  },
+  {
+   "t": 29.23,
+   "label": "wipe",
+   "_g": 1.0,
+   "gain_db": -4.5,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_whoosh_wav_26ab3948.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 29.6,
+   "label": "click",
+   "_g": 1.0,
+   "same_source": true,
+   "gain_db": 1.0,
+   "file": "${SFX_LIBRARY}/openverse/click/ov_button_click_641e51ef.mp3",
+   "role": "click"
+  },
+  {
+   "t": 29.97,
+   "label": "coin x0.80",
+   "_g": 0.8,
+   "gain_db": 3,
+   "pitch": 0,
+   "anchor": "start",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coins_dropping_aef19648.mp3",
+   "role": "coin"
+  },
+  {
+   "t": 30.5,
+   "label": "metal door slam (TRADE IMPOSSIBLE)",
+   "_g": 0.9,
+   "gain_db": -7.5,
+   "file": "${SFX_LIBRARY}/openverse/foley/ov_metallic_door_shut_94e04442.mp3",
+   "role": "hit",
+   "highpass": 150
+  },
+  {
+   "t": 32.27,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -6.5,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_wind_swish_swoosh_cf4b9e19.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 32.34,
+   "label": "click x0.80",
+   "_g": 0.8,
+   "same_source": true,
+   "gain_db": -0.9,
+   "file": "${SFX_LIBRARY}/openverse/click/ov_xbox_360_analogue_stick_click_3e0739ac.mp3",
+   "role": "click"
+  },
+  {
+   "t": 34.07,
+   "label": "coin x0.60",
+   "_g": 0.6,
+   "gain_db": 1,
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coins_small_sound_65fd49e7.mp3",
+   "role": "coin"
+  },
+  {
+   "t": 35.47,
+   "label": "click",
+   "_g": 1.0,
+   "same_source": true,
+   "gain_db": 1.0,
+   "file": "${SFX_LIBRARY}/openverse/click/ov_arcade_button_1_click_sound_mp3_3c42f95c.mp3",
+   "role": "click"
+  },
+  {
+   "t": 36.37,
+   "label": "cash register (TRADE OUVERT)",
+   "_g": 0.9,
+   "gain_db": 1.1,
+   "max_dur": 1.4,
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_cash_register_deafdf72.mp3",
+   "role": "coin"
+  },
+  {
+   "t": 36.4,
+   "label": "coin x0.80",
+   "_g": 0.8,
+   "gain_db": -3.9,
+   "pitch": 0,
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_money_collect_3_c2d17bd0.mp3",
+   "role": "coin"
+  },
+  {
+   "t": 38.53,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -3.5,
+   "pitch": -2,
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_vs_short_whoosh_5_mp3_41d9ff29.mp3",
+   "role": "whoosh"
+  }
+ ],
+ "_draft": {
+  "source": "/tmp/claude-0/s/814587969854/scratchpad/v5/events.json",
+  "events": 31,
+  "thinned": 0,
+  "thinned_by_kind": {},
+  "fused": 0,
+  "routed": {
+   "riser": 1,
+   "hit": 4,
+   "error": 2,
+   "whoosh": 8,
+   "pop": 1,
+   "thump": 1,
+   "glitch": 1,
+   "coin": 6,
+   "click": 5,
+   "wipe": 1,
+   "success": 1
+  },
+  "unmapped": {},
+  "sync": {
+   "verdict": "ok",
+   "total": 6,
+   "matched": 5,
+   "median_offset_s": -0.003,
+   "within_tol": 0.67,
+   "within_after_shift": 0.67,
+   "quarters": [],
+   "drift": false
+  },
+  "stems": null,
+  "voice": null,
+  "retimed": null,
+  "baked": {
+   "share": 0.16,
+   "chance": 0.08,
+   "at_db": -1.93,
+   "shifted_db": 11.02,
+   "quiet": 0.03
+  },
+  "baked_strong": false,
+  "keep_audio_decision": null,
+  "declared": 31,
+  "voiced": 31,
+  "clamped_quiet": 0,
+  "layer_lufs": null,
+  "base_kind": null,
+  "screen_rec": false,
+  "music_ref": [
+   "/tmp/claude-0/s/814587969854/scratchpad/v5/stems/music.wav"
+  ],
+  "reference_layer": [],
+  "typing_runs": [],
+  "first_event_t": 0.0,
+  "time_map": null,
+  "unlisted_synth_onsets": [],
+  "kinds_user": {
+   "glitch": {
+    "pick": {
+     "role": "glitch"
+    }
+   },
+   "error": {
+    "pick": {
+     "role": "error"
+    }
+   },
+   "coin": {
+    "pick": {
+     "role": "coin"
+    }
+   },
+   "thump": {
+    "pick": {
+     "role": "foley"
+    }
+   }
+  }
+ }
+}

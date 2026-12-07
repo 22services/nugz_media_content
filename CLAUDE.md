@@ -52,8 +52,16 @@ container with `bash scripts/setup_sound_tools.sh`. Workflow for every reel's SF
    realness AND Gemini on the soloed SFX layer agree; judge audibility with `mix.py --masking`; place
    sounds from the frames, never from Gemini's times. The user's ears on a phone stay the final judge.
 5. Build each version from a frozen folder: `bash scripts/sfx_build.sh analysis/sound_vN MUSIC OUT`
-   (`cue_sheet.json`, `library_manifest.jsonl`, `base.env` with the audio_v3 settings and `MIX_ARGS`).
-   Current: **v7** (`scripts/sfx_v7.sh`).
+   (`cue_sheet.json`, `library_manifest.jsonl`, `base.env` with the audio_v3 settings, `VOICE_WAV` and
+   `MIX_ARGS`). Current: **v8** (`scripts/sfx_v8.sh`: remastered voice + SFX under the voice).
+
+**Voice** (user feedback on v7, 2026-12-07: "SFX too loud vs my voice, the voice has an echo"):
+- Remaster the voice first: `scripts/voice_master.py raw` then `chain --preset v8` (room EQ 280/380/470 Hz
+  cuts, 2-stage compression, presence 3.2 kHz, air 9.5 kHz, de-ess), passed to `audio_v3.py` as `VOICE_WAV`.
+  The "echo" of this room is short small-room colour (boxiness 250–500 Hz), not a reverb tail: AI de-reverb
+  (UVR Roformer, WPE) removed nothing consistent; EQ won the blind tests (`analysis/voice_v8.md`).
+- SFX under speech: no effect within ~7 dB of the full mix while the voice talks (measure it, don't guess);
+  only the word-card hits and story beats (door slam, cash register) may stand out, and between words.
 
 Every sound must be caused by something on screen (tokens = real coins, joystick = a real stick click).
 Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).

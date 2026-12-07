@@ -48,6 +48,12 @@ fc.append("".join(lab) + f"concat=n={len(pieces)}:v=0:a=1,highpass=f=80,"
 sp_f = os.path.join(TMP, "speech.wav")
 run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", ";".join(fc), "-map", "[sp]", "-ac", "1", "-ar", str(SR), sp_f])
 speech = np.zeros(N, np.float32); s = readwav(sp_f)[:N]; speech[:len(s)] = s
+if os.environ.get("VOICE_WAV"):      # remastered voice (scripts/voice_master.py), same timeline as the cut list
+    v = decode(os.environ["VOICE_WAV"], os.path.join(TMP, "voice_master.wav"))[:N]
+    def act(x):                       # RMS of the speech frames (top 50 % of 20 ms frames): level-match to v3
+        f = x[: len(x) // 960 * 960].reshape(-1, 960); r = np.sqrt((f ** 2).mean(1)); return r[r >= np.median(r)].mean()
+    v = v * (act(speech) / act(v)); speech = np.zeros(N, np.float32); speech[:len(v)] = v
+    print("voice: VOICE_WAV", os.environ["VOICE_WAV"], "level-matched")
 
 # ---------- SFX (peak-aligned)
 S = {k: decode(os.path.join(SFXDIR, k + ".mp3"), os.path.join(TMP, f"sfx_{k}.wav"))
