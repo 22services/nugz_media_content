@@ -1,4 +1,4 @@
-# SFX cue report: arcade_sfx.mp4
+# SFX cue report: mix.mp4
 
 video 42.23s, original audio kept, SFX ducked under speech
 

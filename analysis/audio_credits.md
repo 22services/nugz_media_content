@@ -71,3 +71,15 @@ Credit line for the description:
 | Button click | rolandseer | https://freesound.org/people/rolandseer/sounds/489008 |
 | tv click on or off.flac | TRP | https://freesound.org/people/TRP/sounds/576959 |
 | BOOM IMPACT 2 | XHALE303 | https://freesound.org/people/XHALE303/sounds/535592 |
+
+## v6 / v7 changes (CC0, no credit required)
+| Use | Sound | Author | Source |
+|---|---|---|---|
+| TRADE OUVERT (replaces the till bell) | Cash register | MaoDin204 | https://freesound.org/people/MaoDin204/sounds/721774 |
+| TRADE IMPOSSIBLE (replaces Mixkit 896, v7) | Metallic Door Shut | NeoSpica | https://freesound.org/people/NeoSpica/sounds/425089 |
+v7 no longer uses any Mixkit SFX (music unchanged). The till bell (Benboncan, CC BY) is no longer used:
+drop it from the credit line.
+
+### v7 credit line (paste into the reel description) — 11 CC BY sounds, 0 Mixkit SFX
+
+> Sons : BeezleFM (Coins *Small* Sound), daalvinz (wind swish swoosh), EdgardEdition (InsertCoin.wav), f4ngy (Coins Dropping), MeijstroAudio (Deep Cinematic Impact), newagesoup (thick-stamp-nosub.wav), orginaljun (Arcade button 1 click sound.mp3), original_sound (Risers - Horror Whooshes Tension Builder 1.mp3), urupin (Heartbeat.), Vilkas_Sound (VS_Short Whoosh 1.mp3), Vilkas_Sound (VS_Short Whoosh 5.mp3) — Freesound, CC BY.

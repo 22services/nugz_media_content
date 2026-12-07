@@ -105,6 +105,23 @@ r = int(0.05 * SR); dip[k1 - r:k1] = np.linspace(1, 0.15, r); dip[k2:k2 + r] = n
 mask = np.repeat(act, hop) > 0; v_rms = np.sqrt(np.mean(speech[: len(mask)][mask] ** 2)) if act.any() else 0.1
 m_rms = np.sqrt(np.mean(music[i0:] ** 2)) + 1e-9
 music *= (v_rms / m_rms) * 10 ** (-16 / 20) * duck * dip
+# v6 (Gemini review 2026-12-07): in the arcade section the beat's synth lead and hi-hat rolls were heard as
+# "synthesized coins": make room for the real foley there (ARCADE_MUSIC_DB dip + ARCADE_SHELF_DB high-shelf)
+if os.environ.get("ARCADE_MUSIC_DB") or os.environ.get("ARCADE_SHELF_DB"):
+    a0, a1 = A0, P["C_close"]["t0"]; rr = int(0.35 * SR)
+    win = np.zeros(N, np.float32); win[int(a0 * SR):int(a1 * SR)] = 1
+    win[int(a0 * SR) - rr:int(a0 * SR)] = np.linspace(0, 1, rr); win[int(a1 * SR):int(a1 * SR) + rr] = np.linspace(1, 0, rr)
+    raw_f, shelf_f = os.path.join(TMP, "music_dry.wav"), os.path.join(TMP, "music_shelf.wav")
+    with wave.open(raw_f, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(music, -1, 1) * 32767).astype(np.int16).tobytes())
+    sh = float(os.environ.get("ARCADE_SHELF_DB", "0"))
+    shelved = decode(raw_f, shelf_f, ()) if sh == 0 else None
+    if sh:
+        run(["ffmpeg", "-v", "error", "-y", "-i", raw_f, "-af", f"highshelf=f=5000:g={sh}", shelf_f]); shelved = readwav(shelf_f)
+    shelved = np.pad(shelved[:N], (0, max(0, N - len(shelved))))
+    g_dip = 10 ** (float(os.environ.get("ARCADE_MUSIC_DB", "0")) / 20)
+    music = music * (1 - win) + shelved * g_dip * win
 
 mix = speech + sfx + music
 if os.environ.get("STEMS"):

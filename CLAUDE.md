@@ -44,10 +44,16 @@ container with `bash scripts/setup_sound_tools.sh`. Workflow for every reel's SF
    **PASS** (every axis ≥ 8). Freeze the result like `analysis/sound_v5/` (cue sheet with file paths +
    library manifest) so `scripts/sfx_v5.sh` rebuilds it bit-for-bit.
 
-4. **Gemini review (the ears)** — `python3 -I scripts/gemini_review.py FILM.mp4 --out review.json`: Gemini
-   watches + hears the MP4 (4 fps) and returns timestamped issues with fixes. Trust it only when it prints
-   TRUSTED (it transcribed the hook's voice and read the on-screen words of `analysis/sound_v5/proof.json`).
-   Fix, re-render, review again; the user's own ears on a phone stay the final judge.
+4. **Gemini review** — `python3 -I scripts/gemini_review.py FILM.mp4 --out review.json` (picture + sound, 4 fps,
+   TRUSTED only if it transcribed the hook and read the on-screen words). **Read
+   `analysis/gemini_ears_findings.md` first**: it is reliable for voice, music and pacing, but with the
+   picture it hallucinates "synth bleeps / buzzers" (visual priming), cannot hear small high-frequency
+   foley in a dense mix, and its timestamps drift ~0.5 s. Act on a "cheap sound" claim only if Earshot
+   realness AND Gemini on the soloed SFX layer agree; judge audibility with `mix.py --masking`; place
+   sounds from the frames, never from Gemini's times. The user's ears on a phone stay the final judge.
+5. Build each version from a frozen folder: `bash scripts/sfx_build.sh analysis/sound_vN MUSIC OUT`
+   (`cue_sheet.json`, `library_manifest.jsonl`, `base.env` with the audio_v3 settings and `MIX_ARGS`).
+   Current: **v7** (`scripts/sfx_v7.sh`).
 
 Every sound must be caused by something on screen (tokens = real coins, joystick = a real stick click).
 Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).
