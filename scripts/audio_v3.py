@@ -82,6 +82,7 @@ put("swoosh", M[7], 0.28, at_peak=False); put("pop", M[7] + 0.1, 0.3, at_peak=Fa
 put("tick", M[8], 0.12, at_peak=False); put("confirm", M[8] + 0.9 - PEAK["confirm"] + 0.12, 0.3, at_peak=False)
 put("whoosh", P["C_close"]["t0"], 0.30)
 sfx = sfx[:N]
+if os.environ.get("SFX", "1") == "0": sfx[:] = 0      # base for scripts/sfx_v5.sh (Real SFX places the SFX)
 
 # ---------- music: enters after the hook, ducks under the voice, dips under « LA MARGE »
 mus_raw = decode(MUSIC, os.path.join(TMP, "music.wav"))
@@ -106,6 +107,11 @@ m_rms = np.sqrt(np.mean(music[i0:] ** 2)) + 1e-9
 music *= (v_rms / m_rms) * 10 ** (-16 / 20) * duck * dip
 
 mix = speech + sfx + music
+if os.environ.get("STEMS"):
+    for nm, x in (("speech", speech), ("music", music)):
+        with wave.open(os.path.join(os.environ["STEMS"], nm + ".wav"), "w") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 mixf = os.path.join(TMP, "mix.wav")
 with wave.open(mixf, "w") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

@@ -23,9 +23,29 @@ Set by the team on 2026-11-20 (script "Levier ESMA ×30 vs ×400"):
   https://www.tiktok.com/@ben_films/video/7322520525169872161 (Montserrat, Avenir Next,
   Barlow, The Bold Font, Fava Black, Made Soulmaze, Rubik, Minion Pro).
 - **Sound** (team feedback 2026-11-21: synthesized sounds "look cheap"): only real
-  recorded SFX (Mixkit, see `analysis/audio_credits.md`), peak-aligned on the cuts; no
+  recorded SFX (Openverse/Freesound and Mixkit, realness-checked with Earshot; see the Sound kit
+  section and `analysis/audio_credits.md`), peak-aligned on the cuts; no
   game-show buzzers. Music: dark trap / dark tech beat around 90–100 BPM, the trading-reel
   sound of the references, entering after the hook, ducked ~15 dB under the voice.
+
+## Sound kit — Openverse + Earshot + Real SFX (free, set up 2026-12-07)
+
+From the @gregoire.ia reel "BRUITAGE" (Claude can't hear, so it picks SFX blind). Install in a fresh
+container with `bash scripts/setup_sound_tools.sh`. Workflow for every reel's SFX layer:
+
+1. **Openverse** — `python3 -I scripts/openverse.py get "coins dropping" --to ~/sfx_library/openverse/coin`
+   (no key; only CC0 / PDM / CC BY are accepted; the manifest keeps the licence and author of each file).
+2. **Earshot** (MCP server `earshot` in `.mcp.json`, CLI `earshot`) — `earshot rank "<what the picture
+   shows>" <folder>` to choose by listening; **`earshot realness` on every pick: a "likely
+   code-synthesized" file is never used** (that is the "cheap" sound the team rejected);
+   `earshot timeline FILM.mp4` to check sync after the mix.
+3. **Real SFX** (skill `real-sfx`) — event list from the edit's own timeline → `from_cues.py --ui library` →
+   `sheet.py set id=…` with Earshot's picks → `mix.py --voice-safe --target-lufs -14` → `critique.py` until
+   **PASS** (every axis ≥ 8). Freeze the result like `analysis/sound_v5/` (cue sheet with file paths +
+   library manifest) so `scripts/sfx_v5.sh` rebuilds it bit-for-bit.
+
+Every sound must be caused by something on screen (tokens = real coins, joystick = a real stick click).
+Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).
 
 ## Animation styles — ALWAYS ask which one when the user adds a new video
 
