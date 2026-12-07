@@ -44,6 +44,11 @@ container with `bash scripts/setup_sound_tools.sh`. Workflow for every reel's SF
    **PASS** (every axis ≥ 8). Freeze the result like `analysis/sound_v5/` (cue sheet with file paths +
    library manifest) so `scripts/sfx_v5.sh` rebuilds it bit-for-bit.
 
+4. **Gemini review (the ears)** — `python3 -I scripts/gemini_review.py FILM.mp4 --out review.json`: Gemini
+   watches + hears the MP4 (4 fps) and returns timestamped issues with fixes. Trust it only when it prints
+   TRUSTED (it transcribed the hook's voice and read the on-screen words of `analysis/sound_v5/proof.json`).
+   Fix, re-render, review again; the user's own ears on a phone stay the final judge.
+
 Every sound must be caused by something on screen (tokens = real coins, joystick = a real stick click).
 Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).
 
