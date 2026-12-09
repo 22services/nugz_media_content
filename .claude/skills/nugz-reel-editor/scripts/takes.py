@@ -39,8 +39,8 @@ def flat_words(path):
     out = []
     for seg in json.load(open(path)):
         for x in seg["words"]:
-            for t in norm(x["w"]).split():      # "un-deux" -> "un", "deux"; "dix-sept" -> "dix", "sept"
-                out.append(dict(t=t, s=x["s"], e=x["e"], raw=x["w"].strip()))
+            for k, t in enumerate(norm(x["w"]).split()):   # "un-deux" -> "un", "deux"; "dix-sept" -> "dix", "sept"
+                out.append(dict(t=t, s=x["s"], e=x["e"], raw=x["w"].strip() if k == 0 else ""))
     return out
 
 
@@ -108,7 +108,7 @@ def block_takes(words_path, script, file, angle):
         nxt = slates[k + 1]["s"] if k + 1 < len(slates) else body[-1]["e"] + POST
         a = max(body[0]["s"] - PRE, sl["e"])
         b = min(body[-1]["e"] + POST, nxt)
-        said = " ".join(x["raw"] for x in body)
+        said = " ".join(x["raw"] for x in body if x["raw"])
         ref = " ".join(text_of.get(n, "") for n in sl["lines"])
         takes.append(dict(file=file, angle=angle, lines=sl["lines"], take=sl["take"], a=round(a, 3), b=round(b, 3),
                           dur=round(b - a, 3), garde=keep, said=said, similarity=similarity(said, ref),

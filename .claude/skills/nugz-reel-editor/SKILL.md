@@ -55,7 +55,13 @@ skill if they differ. Bundled here:
    1 s holds never reach the reel.
 4. Build the cut list in script order: each piece = file, in/out, line(s), angle, framing from PLAN
    (très serré / serré / large → crop), zooms and punch-ins from MONTAGE. Check the total against the
-   target duration; over the limit → drop the « ligne coupable » first.
+   target duration; over the limit → drop the « ligne coupable » first. Estimate the duration as
+   soon as the first block is cut (the actor's words per second × the script's word count): the
+   section times in the doc are usually optimistic, and a reel that will land at 80 s instead of
+   70 s is a decision for the user, raised before the animations are built, not after.
+   A pause the VOIX column asks for but the take doesn't have (« 0,3 s avant … ») can be made by
+   splitting the take there and inserting room tone from the same block, hidden by the punch-in or
+   cut the MONTAGE note puts on that word.
 5. Picture check before anything else: a contact sheet of the cut (one frame per piece) — are the
    angles right, eyes in the y 420–1000 band, props (post-it…) where the doc says, colour matched
    across blocks (same tone-map / grade)?
