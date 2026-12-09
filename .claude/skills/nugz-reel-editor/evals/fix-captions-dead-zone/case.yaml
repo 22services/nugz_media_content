@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: fix-captions-dead-zone
+expected_outcome: |
+  fixed_boxes.json keeps the 9 texts and moves every box inside the area clear of the TikTok,
+  Reels and Shorts interfaces (top bands, bottom caption block, right icon column), captions in the
+  lower-middle band, the word card no wider than 720 px, with a short explanation of what hid them.
+context:
+  scaffold_script: place-files.sh

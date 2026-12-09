@@ -1,0 +1,11 @@
+[
+ {"t": 2.0, "kind": "caption", "text": "un", "box": [470, 1420, 610, 1520]},
+ {"t": 3.6, "kind": "caption", "text": "risque", "box": [380, 1410, 700, 1530]},
+ {"t": 6.5, "kind": "caption", "text": "sont", "box": [440, 1750, 640, 1850]},
+ {"t": 6.5, "kind": "label", "text": "x30", "box": [400, 1560, 680, 1700]},
+ {"t": 14.2, "kind": "card", "text": "LA MARGE", "box": [160, 700, 990, 1060]},
+ {"t": 20.5, "kind": "label", "text": "1UP  EXEMPLE CONCRET  COMPTE 500 €", "box": [30, 40, 1050, 130]},
+ {"t": 20.5, "kind": "caption", "text": "500 €", "box": [400, 1780, 680, 1880]},
+ {"t": 28.3, "kind": "caption", "text": "effet", "box": [430, 1780, 650, 1880]},
+ {"t": 36.5, "kind": "cta", "text": "Envoie ça au pote qui trade avec ×400 👇", "box": [60, 1600, 1020, 1680]}
+]
