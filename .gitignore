@@ -9,3 +9,4 @@ exports/*
 *.wav
 *.part
 assets/levier_esma/image2_broker_UNBLURRED.png
+__pycache__/

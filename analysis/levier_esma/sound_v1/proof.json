@@ -1,0 +1,14 @@
+{
+ "speech": {
+  "t0": 0.0,
+  "t1": 5.7,
+  "text": "Et si je te disais qu'en Europe tu peux préparer un trade avec même pas 10 euros de risque, et ne même pas pouvoir l'ouvrir."
+ },
+ "onscreen": {
+  "16.8": "MARGE",
+  "19.5": "500 €",
+  "27.5": "LEVIER ×30",
+  "44.0": "SEULE LA MARGE CHANGE",
+  "60.0": "-250 €"
+ }
+}

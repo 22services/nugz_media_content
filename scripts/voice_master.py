@@ -37,6 +37,22 @@ PRESETS = {
         "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5",  # 2: levelling
         "alimiter=limit=0.89:level=false",
     ]),
+    # lav: shoot of 2026-12-09 (Levier ESMA V2), lavalier on the chest, recorded very low (-44.5 LUFS on speech,
+    # peaks -22 dBFS). Measured on speech only (1/3-octave, pink-flattened): +8 dB chest/box bump at 400-630 Hz,
+    # -6..-8 dB from 3 to 6.3 kHz, -15 dB at 10 kHz. Full correction (c4) sounded harsh; half of it (c6) won the
+    # blind A/B 3 runs of 4 (Gemini, loudness-matched, vs raw-gain and c4: overall 7.5 vs 5.8 / 6.0, least boxy and dull).
+    # Use with --gain 26 (static gain before the chain: the compressors' thresholds assume a voice near -18 LUFS).
+    "lav": ",".join([
+        "highpass=f=80:poles=2,highpass=f=80:poles=2",
+        "equalizer=f=480:t=q:w=1.0:g=-4",                # chest / box resonance of a lavalier
+        "equalizer=f=3000:t=q:w=0.8:g=2.5",              # consonants (French on a phone)
+        "equalizer=f=6000:t=q:w=1.0:g=1.5",              # the top the shirt muffles
+        "highshelf=f=11000:g=2",                         # air
+        "deesser=i=0.4:m=0.5:f=0.55:s=o",
+        "acompressor=threshold=-24dB:ratio=3:attack=5:release=60:knee=3:makeup=2",
+        "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5",
+        "alimiter=limit=0.89:level=false",
+    ]),
 }
 
 
@@ -57,8 +73,11 @@ def raw(out):
          "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s24le", out])
 
 
-def chain(inp, out, preset):
-    run(["ffmpeg", "-v", "error", "-y", "-i", inp, "-af", PRESETS[preset], "-ac", "1", "-ar", str(SR),
+def chain(inp, out, preset, gain=0.0, post_gain=0.0):
+    af = PRESETS[preset]
+    if post_gain:   # make-up after the compressors, into the final limiter: what lets the master reach -14 LUFS at -1 dBTP
+        af = af.replace("alimiter=limit=0.89:level=false", f"volume={post_gain}dB,alimiter=limit=0.89:attack=2:release=40:level=false")
+    run(["ffmpeg", "-v", "error", "-y", "-i", inp, "-af", (f"volume={gain}dB," if gain else "") + af, "-ac", "1", "-ar", str(SR),
          "-c:a", "pcm_s24le", out])
 
 
@@ -66,7 +85,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["raw", "chain"]); ap.add_argument("paths", nargs="+")
     ap.add_argument("--preset", default="v8", choices=sorted(PRESETS))
+    ap.add_argument("--gain", type=float, default=0.0, help="static gain in dB before the chain (lav: 26)")
+    ap.add_argument("--post-gain", type=float, default=0.0,
+                    help="make-up in dB after the compressors, into the limiter (levier_esma: 6 -> about -15.5 LUFS)")
     a = ap.parse_args()
     if a.cmd == "raw": raw(a.paths[0])
-    else: chain(a.paths[0], a.paths[1], a.preset)
+    else: chain(a.paths[0], a.paths[1], a.preset, a.gain, a.post_gain)
     print("ok", a.paths[-1])

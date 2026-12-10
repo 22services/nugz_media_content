@@ -1,0 +1,418 @@
+{
+ "video": "${PICTURE}",
+ "keep_audio": "yes",
+ "base_audio": [
+  "${WORK}/voice.wav",
+  "${WORK}/music.wav"
+ ],
+ "cues": [
+  {
+   "t": 0.977,
+   "label": "slow zoom: tension builds (stretched x2)",
+   "file": "${SFX_LIBRARY}/openverse/riser/ov_risers_horror_whooshes_tension_builder_1_4cb9dc5a.mp3",
+   "role": "riser",
+   "gain_db": -3,
+   "anchor": "start",
+   "fit_dur": 6.6,
+   "max_dur": 4.35,
+   "fade_out": 0.12
+  },
+  {
+   "t": 5.227,
+   "label": "riser lands on « ouvrir » (TBZ)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_Riser04_Steel_Ascent.wav",
+   "role": "riser",
+   "gain_db": -8,
+   "anchor": "peak",
+   "fade_in": 0.6
+  },
+  {
+   "t": 5.227,
+   "label": "punch-in 120 % (TBZ flash pop)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_Camera07_Flash_Pop.mp3",
+   "role": "camera",
+   "gain_db": -8,
+   "anchor": "arrive"
+  },
+  {
+   "t": 5.477,
+   "label": "ORDRE REFUSÉ: platform error, tunnel",
+   "file": "${SFX_LIBRARY}/derived/error_tunnel.wav",
+   "role": "error",
+   "gain_db": 0,
+   "anchor": "arrive"
+  },
+  {
+   "t": 5.477,
+   "label": "ORDRE REFUSÉ: steel impact (TBZ)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_Impact14_Steel_Edge.mp3",
+   "role": "hit",
+   "gain_db": -5,
+   "anchor": "arrive",
+   "highpass": 140
+  },
+  {
+   "t": 6.633,
+   "label": "cut to image 1 + beat drop (TBZ whoosh)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_Whoosh16_Brief_Sweep.wav",
+   "role": "whoosh",
+   "gain_db": -5,
+   "anchor": "peak"
+  },
+  {
+   "t": 10.4,
+   "label": "image 2 slides in",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_fast_whoosh_bamboo_swoosh_through_air_ve_d6290f9e.mp3",
+   "role": "whoosh",
+   "gain_db": -3,
+   "anchor": "peak"
+  },
+  {
+   "t": 13.4,
+   "label": "image -> face",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_whoosh_1_34ba7605.mp3",
+   "role": "whoosh",
+   "gain_db": -5,
+   "anchor": "peak"
+  },
+  {
+   "t": 16.347,
+   "label": "into « MARGE »: reverse swell",
+   "file": "${SFX_LIBRARY}/derived/swell1_hp.wav",
+   "role": "whoosh",
+   "gain_db": -5,
+   "anchor": "peak",
+   "fit_dur": 0.55
+  },
+  {
+   "t": 16.367,
+   "label": "« MARGE » card: boom grave",
+   "file": "${SFX_LIBRARY}/derived/boom_hp.wav",
+   "role": "hit",
+   "gain_db": -3,
+   "anchor": "arrive"
+  },
+  {
+   "t": 17.267,
+   "label": "into the arcade: DA flash",
+   "file": "${SFX_LIBRARY}/openverse/pop/ov_camera_flash_lift_d_wav_932c176e.mp3",
+   "role": "camera",
+   "gain_db": -14,
+   "anchor": "arrive"
+  },
+  {
+   "t": 17.267,
+   "label": "into the arcade: whoosh",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_vs_short_whoosh_1_mp3_0984181c.mp3",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "peak"
+  },
+  {
+   "t": 18.407,
+   "label": "500 € on the account: coin in the slot",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_insertcoin_wav_e71db078.mp3",
+   "role": "coin",
+   "gain_db": 4,
+   "anchor": "arrive"
+  },
+  {
+   "t": 20.26,
+   "label": "« 0,20 LOT » block grows",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_swipe_whoosh_b7ae7822.mp3",
+   "role": "whoosh",
+   "gain_db": -5,
+   "anchor": "peak",
+   "pitch": 2
+  },
+  {
+   "t": 22.0,
+   "label": "a coin lands on the tower",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coins_small_sound_65fd49e7.mp3",
+   "role": "coin",
+   "gain_db": -1,
+   "anchor": "arrive"
+  },
+  {
+   "t": 25.02,
+   "label": "red STOP line: small click (TBZ tap)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_FX04_Cursor_Tap.mp3",
+   "role": "click",
+   "gain_db": 0
+  },
+  {
+   "t": 26.033,
+   "label": "cut to the ×30 case",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_whoosh_wav_26ab3948.mp3",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "peak"
+  },
+  {
+   "t": 26.45,
+   "label": "coin drops into the slot",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coin_dropped_ef74b76b.mp3",
+   "role": "coin",
+   "gain_db": -6,
+   "anchor": "arrive"
+  },
+  {
+   "t": 29.03,
+   "label": "coins rejected out of the slot",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coin_fall_2_wav_136108a6.mp3",
+   "role": "coin",
+   "gain_db": 1,
+   "anchor": "arrive"
+  },
+  {
+   "t": 29.75,
+   "label": "coins spill on the floor",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coin_falling_on_floor_wav_6e85e52c.mp3",
+   "role": "coin",
+   "gain_db": -5,
+   "anchor": "arrive",
+   "max_dur": 1.4,
+   "fade_out": 0.4
+  },
+  {
+   "t": 30.78,
+   "label": "REFUSÉ: the same error as the hook",
+   "file": "${SFX_LIBRARY}/derived/error_tunnel.wav",
+   "role": "error",
+   "gain_db": -4,
+   "anchor": "arrive",
+   "same_source": true
+  },
+  {
+   "t": 30.78,
+   "label": "REFUSÉ: steel impact (TBZ)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_Impact14_Steel_Edge.mp3",
+   "role": "hit",
+   "gain_db": -8,
+   "anchor": "arrive",
+   "highpass": 140,
+   "same_source": true
+  },
+  {
+   "t": 31.267,
+   "label": "cut to the ×400 case",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_vs_short_whoosh_5_mp3_41d9ff29.mp3",
+   "role": "whoosh",
+   "gain_db": -6,
+   "anchor": "peak"
+  },
+  {
+   "t": 32.5,
+   "label": "a coin drops in the green case",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_money_collect_3_c2d17bd0.mp3",
+   "role": "coin",
+   "gain_db": -8,
+   "anchor": "arrive"
+  },
+  {
+   "t": 33.067,
+   "label": "VALIDÉ: cash register",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_cash_register_deafdf72.mp3",
+   "role": "coin",
+   "gain_db": 0,
+   "anchor": "arrive"
+  },
+  {
+   "t": 33.6,
+   "label": "cut to the two screens",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_whoosh_swish_03_wav_3d0e8e5f.mp3",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "peak"
+  },
+  {
+   "t": 36.75,
+   "label": "tic 1: même mouvement",
+   "file": "${SFX_LIBRARY}/openverse/tick/ov_mab_clock_tick_1_20080713_wav_934a047b.mp3",
+   "role": "click",
+   "gain_db": 0
+  },
+  {
+   "t": 38.11,
+   "label": "tic 2: même gain",
+   "file": "${SFX_LIBRARY}/openverse/tick/ov_mab_clock_tick_1_20080713_wav_934a047b.mp3",
+   "role": "click",
+   "gain_db": 0,
+   "same_source": true
+  },
+  {
+   "t": 38.95,
+   "label": "tic 3: même perte",
+   "file": "${SFX_LIBRARY}/openverse/tick/ov_mab_clock_tick_1_20080713_wav_934a047b.mp3",
+   "role": "click",
+   "gain_db": 0,
+   "pitch": -2,
+   "same_source": true
+  },
+  {
+   "t": 39.667,
+   "label": "out of the arcade",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_classic_double_swwosh_wav_5b7b3afa.mp3",
+   "role": "whoosh",
+   "gain_db": -8,
+   "anchor": "peak",
+   "pitch": -1
+  },
+  {
+   "t": 42.613,
+   "label": "into « SEULE LA MARGE CHANGE »: swell",
+   "file": "${SFX_LIBRARY}/derived/swell4_hp.wav",
+   "role": "whoosh",
+   "gain_db": -6,
+   "anchor": "peak"
+  },
+  {
+   "t": 42.633,
+   "label": "card slam: short impact",
+   "file": "${SFX_LIBRARY}/derived/stamp_hp.wav",
+   "role": "hit",
+   "gain_db": -4,
+   "anchor": "arrive"
+  },
+  {
+   "t": 45.5,
+   "label": "line 13: whoosh grave + light goes down (TBZ)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_Whoosh16_Brief_Sweep.wav",
+   "role": "whoosh",
+   "gain_db": -5,
+   "anchor": "peak",
+   "pitch": -5,
+   "lowpass": 2600
+  },
+  {
+   "t": 47.467,
+   "label": "into the arcade: whoosh",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_wind_swish_swoosh_cf4b9e19.mp3",
+   "role": "whoosh",
+   "gain_db": -6,
+   "anchor": "peak"
+  },
+  {
+   "t": 47.74,
+   "label": "green burst in the case",
+   "file": "${SFX_LIBRARY}/openverse/pop/ov_camera_flash_96ec0d2a.mp3",
+   "role": "camera",
+   "gain_db": -12,
+   "anchor": "arrive"
+  },
+  {
+   "t": 50.52,
+   "label": "the giant tower appears",
+   "file": "${SFX_LIBRARY}/openverse/hit/ov_metal_thunder_impact_1_8lrs_mltprcssg_wa_8679d387.mp3",
+   "role": "hit",
+   "gain_db": -7,
+   "anchor": "arrive",
+   "highpass": 180
+  },
+  {
+   "t": 52.767,
+   "label": "MARGE 250 € lights up",
+   "file": "${SFX_LIBRARY}/openverse/click/ov_arcade_button_1_click_sound_mp3_3c42f95c.mp3",
+   "role": "click",
+   "gain_db": -2
+  },
+  {
+   "t": 55.033,
+   "label": "cut to the screens",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_whoosh_wav_39fe0057.mp3",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "peak"
+  },
+  {
+   "t": 56.103,
+   "label": "the red candle drops",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_fast_swing_air_woosh_e60ae405.mp3",
+   "role": "whoosh",
+   "gain_db": -4,
+   "anchor": "peak",
+   "pitch": -4
+  },
+  {
+   "t": 59.62,
+   "label": "the coin tower collapses",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_half_crown_coin_fall_04d7177b.mp3",
+   "role": "coin",
+   "gain_db": 1,
+   "anchor": "arrive"
+  },
+  {
+   "t": 59.66,
+   "label": "the coin tower collapses (layer)",
+   "file": "${SFX_LIBRARY}/openverse/coin/ov_coins_dropping_aef19648.mp3",
+   "role": "coin",
+   "gain_db": 8,
+   "anchor": "arrive"
+  },
+  {
+   "t": 59.62,
+   "label": "collapse weight: metal",
+   "file": "${SFX_LIBRARY}/openverse/hit/ov_horror_thriller_metallic_impact_1_mp3_7beec084.mp3",
+   "role": "hit",
+   "gain_db": -10,
+   "anchor": "arrive",
+   "max_dur": 1.6,
+   "fade_out": 0.5
+  },
+  {
+   "t": 59.95,
+   "label": "alarm: the red beacon",
+   "file": "${SFX_LIBRARY}/openverse/alarm/ov_siren_ogg_f22f815d.mp3",
+   "role": "foley",
+   "gain_db": -8,
+   "anchor": "arrive",
+   "max_dur": 0.9,
+   "fade_out": 0.3
+  },
+  {
+   "t": 62.133,
+   "label": "out of the arcade",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_whoosh_swish_02_wav_e7225cc4.mp3",
+   "role": "whoosh",
+   "gain_db": -8,
+   "anchor": "peak"
+  },
+  {
+   "t": 64.433,
+   "label": "inset slides in",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_swish_4_176d7ceb.mp3",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "peak"
+  },
+  {
+   "t": 64.883,
+   "label": "leverage slider to ×100 (TBZ tap)",
+   "file": "${SFX_LIBRARY}/user_tbz/TBZ_FX04_Cursor_Tap.mp3",
+   "role": "click",
+   "gain_db": 0
+  },
+  {
+   "t": 65.733,
+   "label": "leverage slider back to ×5",
+   "file": "${SFX_LIBRARY}/openverse/click/ov_xbox_360_analogue_stick_click_3e0739ac.mp3",
+   "role": "click",
+   "gain_db": 0
+  },
+  {
+   "t": 66.733,
+   "label": "cut to the question",
+   "file": "${SFX_LIBRARY}/openverse/whoosh/ov_swosh_swoosh_whoosh_air_sound_free_high__f1dc6045.mp3",
+   "role": "whoosh",
+   "gain_db": -8,
+   "anchor": "peak"
+  },
+  {
+   "t": 73.177,
+   "label": "CTA banner + 👇",
+   "file": "${SFX_LIBRARY}/openverse/click/ov_button_click_641e51ef.mp3",
+   "role": "click",
+   "gain_db": -3
+  }
+ ]
+}

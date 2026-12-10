@@ -1,0 +1,243 @@
+[
+ {
+  "id": "A01",
+  "src": "FACE",
+  "a": 86.5,
+  "b": 92.02,
+  "tail": 0.8,
+  "lines": [
+   1,
+   2
+  ],
+  "a_ref": 86.35,
+  "b_ref": 92.16
+ },
+ {
+  "id": "A03",
+  "src": "DROITE",
+  "a": 138.13,
+  "b": 141.75,
+  "lines": [
+   3
+  ],
+  "a_ref": 138.0,
+  "b_ref": 141.76
+ },
+ {
+  "id": "A04",
+  "src": "DROITE",
+  "a": 142.23,
+  "b": 145.09,
+  "lines": [
+   4
+  ],
+  "a_ref": 142.14,
+  "b_ref": 145.13
+ },
+ {
+  "id": "A05a",
+  "src": "DROITE",
+  "a": 145.99,
+  "b": 147.81,
+  "lines": [
+   5
+  ],
+  "a_ref": 145.64,
+  "b_ref": 147.79,
+  "note": "local minimum between \u00ab chose \u00bb and \u00ab dans \u00bb (envelope, 20 ms steps)"
+ },
+ {
+  "id": "A05b",
+  "src": "DROITE",
+  "a": 150.13,
+  "b": 150.45,
+  "lines": [
+   5
+  ],
+  "cut_end": "tight",
+  "a_ref": 150.01,
+  "b_ref": 150.5
+ },
+ {
+  "id": "A05c",
+  "src": "DROITE",
+  "a": 150.45,
+  "b": 150.95,
+  "lines": [
+   5
+  ],
+  "cut_start": "tight",
+  "a_ref": 150.5,
+  "b_ref": 150.84
+ },
+ {
+  "id": "A06",
+  "src": "DROITE",
+  "a": 199.64,
+  "b": 201.58,
+  "lines": [
+   6
+  ],
+  "a_ref": 199.4,
+  "b_ref": 201.63
+ },
+ {
+  "id": "A07",
+  "src": "DROITE",
+  "a": 201.66,
+  "b": 205.8,
+  "lines": [
+   7
+  ],
+  "a_ref": 201.6,
+  "b_ref": 205.76
+ },
+ {
+  "id": "A08",
+  "src": "DROITE",
+  "a": 206.42,
+  "b": 208.64,
+  "lines": [
+   8
+  ],
+  "a_ref": 206.37,
+  "b_ref": 208.74
+ },
+ {
+  "id": "A09",
+  "src": "DROITE",
+  "a": 209.6,
+  "b": 215.3,
+  "lines": [
+   9
+  ],
+  "a_ref": 209.43,
+  "b_ref": 214.66,
+  "note": "\u00ab refus\u00e9 \u00bb ends at 214.52 (envelope); Whisper stretched it over the following silence"
+ },
+ {
+  "id": "A10",
+  "src": "DROITE",
+  "a": 274.93,
+  "b": 277.13,
+  "lines": [
+   10
+  ],
+  "a_ref": 274.81,
+  "b_ref": 277.15
+ },
+ {
+  "id": "A11",
+  "src": "DROITE",
+  "a": 278.11,
+  "b": 283.93,
+  "lines": [
+   11
+  ],
+  "a_ref": 278.01,
+  "b_ref": 284.07
+ },
+ {
+  "id": "A12a",
+  "src": "FACE",
+  "a": 115.62,
+  "b": 118.3,
+  "lines": [
+   12
+  ],
+  "a_ref": 115.44,
+  "b_ref": 118.39
+ },
+ {
+  "id": "A12b",
+  "src": "DROITE",
+  "a": 228.22,
+  "b": 229.86,
+  "lines": [
+   12
+  ],
+  "a_ref": 228.04,
+  "b_ref": 230.31
+ },
+ {
+  "id": "A13",
+  "src": "GAUCHE",
+  "a": 44.58,
+  "b": 46.3,
+  "lines": [
+   13
+  ],
+  "a_ref": 44.4,
+  "b_ref": 46.38
+ },
+ {
+  "id": "A14",
+  "src": "DROITE",
+  "a": 379.32,
+  "b": 386.78,
+  "lines": [
+   14
+  ],
+  "a_ref": 379.39,
+  "b_ref": 386.97
+ },
+ {
+  "id": "A15a",
+  "src": "DROITE",
+  "a": 355.11,
+  "b": 357.79,
+  "lines": [
+   15
+  ],
+  "cut_end": "tight",
+  "a_ref": 354.91,
+  "b_ref": 357.79
+ },
+ {
+  "id": "A15b",
+  "src": "DROITE",
+  "a": 357.79,
+  "b": 361.31,
+  "lines": [
+   15
+  ],
+  "cut_start": "tight",
+  "a_ref": 357.79,
+  "b_ref": 361.74
+ },
+ {
+  "id": "A16",
+  "src": "GAUCHE",
+  "a": 71.42,
+  "b": 73.48,
+  "lines": [
+   16
+  ],
+  "a_ref": 71.25,
+  "b_ref": 73.58
+ },
+ {
+  "id": "A17",
+  "src": "DROITE",
+  "a": 479.42,
+  "b": 481.18,
+  "lines": [
+   17
+  ],
+  "a_ref": 479.17,
+  "b_ref": 481.18,
+  "note": "Whisper gave \u00ab Mais \u00bb zero length at 479.42; speech onset measured at 479.27"
+ },
+ {
+  "id": "A19",
+  "src": "FACE",
+  "a": 190.5,
+  "b": 197.72,
+  "tail": 0.35,
+  "lines": [
+   19
+  ],
+  "a_ref": 190.25,
+  "b_ref": 197.68
+ }
+]

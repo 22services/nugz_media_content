@@ -23,8 +23,9 @@ import argparse, difflib, json, re, unicodedata
 UNITS = {"zero": 0, "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7,
          "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "treize": 13, "quatorze": 14,
          "quinze": 15, "seize": 16, "vingt": 20, "trente": 30}
-SLATE = {"ligne", "lignes", "line", "lign"}
-TAKE = {"prise", "prises", "prisee", "pris"}
+SLATE = {"ligne", "lignes", "line", "lines", "lign"}
+TAKE = {"prise", "prises", "prisee", "pris", "sequence", "sequences"}   # actors say « séquence » too
+RANGE = {"a", "au", "et"}        # « ligne 3 à 5 » = lines 3, 4, 5
 KEEP = {"garde", "gardes", "gardez", "garder"}
 PRE, POST = 0.12, 0.30        # seconds kept before the first / after the last spoken word
 
@@ -62,15 +63,32 @@ def read_number(ws, i):
 def find_slates(ws):
     slates, i = [], 0
     while i < len(ws):
-        if ws[i]["t"] in SLATE:
-            nums, j = [], i + 1
+        t = ws[i]["t"]
+        # Whisper hears « ligne » as « l'une » / « une »: « l'une douze » = ligne 12, « l'une à deux » = ligne 1 à 2
+        lune = t == "l" and i + 1 < len(ws) and ws[i + 1]["t"] == "une"
+        if t in SLATE or lune or (t == "une" and i + 1 < len(ws) and read_number(ws, i + 1)[0] is not None
+                                    and any(x["t"] in TAKE for x in ws[i + 1:i + 6])):
+            nums, j = [], i + (2 if lune else 1)
+            if lune and j < len(ws) and ws[j]["t"] in RANGE: nums = [1]
             while True:
+                if nums and j < len(ws) and ws[j]["t"] in RANGE:
+                    v, k = read_number(ws, j + 1)
+                    if v is not None and v > nums[-1]:
+                        nums += list(range(nums[-1] + 1, v + 1)); j = k; continue
                 v, k = read_number(ws, j)
                 if v is None: break
-                nums.append(v); j = k
+                if v > 100 and len(str(v)) == 4:          # « 1415 » = lines 14-15
+                    a_, b_ = divmod(v, 100); nums += list(range(a_, b_ + 1)) if a_ < b_ else [a_, b_]
+                else: nums.append(v)
+                j = k
+            while j < len(ws) and ws[j]["t"] in ("plan", "animation", "ia", "voix", "voit", "off", "face",
+                                                  "gauche", "droite", "ya"):   # « plan animation IA, voix off »
+                j += 1
             take = None
             if nums and j < len(ws) and ws[j]["t"] in TAKE:
                 take, j = read_number(ws, j + 1)
+            elif nums and j >= 1 and ws[j - 1]["t"] == "plan" and read_number(ws, j)[0] is not None:
+                take, j = read_number(ws, j)                  # « ligne 3 à 5, plan 1 » (plan used as prise)
             if nums and all(1 <= n <= 60 for n in nums):
                 slates.append(dict(lines=nums, take=take, s=ws[i]["s"], e=ws[j - 1]["e"], i0=i, i1=j))
                 i = j; continue

@@ -60,8 +60,27 @@ container with `bash scripts/setup_sound_tools.sh`. Workflow for every reel's SF
   cuts, 2-stage compression, presence 3.2 kHz, air 9.5 kHz, de-ess), passed to `audio_v3.py` as `VOICE_WAV`.
   The "echo" of this room is short small-room colour (boxiness 250–500 Hz), not a reverb tail: AI de-reverb
   (UVR Roformer, WPE) removed nothing consistent; EQ won the blind tests (`analysis/voice_v8.md`).
-- SFX under speech: no effect within ~7 dB of the full mix while the voice talks (measure it, don't guess);
-  only the word-card hits and story beats (door slam, cash register) may stand out, and between words.
+- SFX under speech: no effect within ~7 dB of the full mix while the voice talks (measure it, don't guess:
+  `scripts/sfx_vs_voice.py MIX BASE VOICE RESOLVED_CUES`, 100 ms blocks); only the word-card hits and story
+  beats (door slam, cash register) may stand out, and between words.
+
+**Lessons from « Levier ESMA » (2026-12-10, `scripts/edit_levier_esma.py`, `scripts/sfx_levier_esma.sh`):**
+- Slates on this shoot are « Ligne X, séquence Y » (Whisper hears "Line / L'une / Une"), grouped lines
+  (« ligne 3 à 5 », « 1415 » = 14–15) and free-form voice-off slates (« plan animation IA, voix off,
+  séquence N »): `takes.py` handles the first three; pick voice-off takes by hand from the transcript.
+- The lavalier recorded very quietly (−44 LUFS on speech, peaks −22 dBFS) and boxy (+8 dB at 400–630 Hz,
+  −7 dB at 3–6 kHz): `voice_master.py chain --preset lav --gain 26 --post-gain 6` (blind Gemini A/B winner;
+  post-gain = make-up after the compressors, without it the master stalls at −21 LUFS). Ask the actor to
+  record the mic hotter (peaks around −12 dBFS).
+- Shot in daylight on a white wall (not the dark DA set): grade G1 in the edit script pulls it toward the DA.
+- Real SFX `keep_audio` must be `"yes"` with `base_audio` stems (with `"no"` the voice and music vanish).
+- The critique's `low_end` counts the VOICE's own 100–140 Hz as "bass already there": hits on a word need a
+  steep (8-pole) highpass copy in `$SFX_LIBRARY/derived/`, and a sub-only boom (deep cinematic impact) is
+  inaudible on a phone anyway; pick a hit with body at 150–600 Hz (`ov_boom_impact_2`).
+- Its `balance` / `audibility` axes (broadband level) push SFX up under continuous speech and contradict the
+  user's −7 dB rule: keep the rule, judge audibility with `--masking`, say which axes stayed under 8 and why.
+- A music track's own structure is an edit tool: C.B.P.D drops at 13.23 s and breaks at 64.6–66.2 s; offset
+  so the drop lands on the cut out of the hook and the break on the reel's worst moment (« tu perds 250 € »).
 
 Every sound must be caused by something on screen (tokens = real coins, joystick = a real stick click).
 Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).

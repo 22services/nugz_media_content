@@ -1,0 +1,13 @@
+level: 31 cue(s) brought to the perceived level of their role (equal peak is not equal loudness; largest +6.0 dB at 17.27s; --no-level-roles keeps the peaks equal)
+base audio rebuilt from 2 file(s): voice.wav, music.wav (+0.0 dB to match the original)
+voice-safe keyed by the speech stem: voice.wav (not by the whole base: music under a phrase ducks nothing)
+SFX under speech (normal): 2.2 dB off the SFX energy on average over the whole film (mean power, not gated)
+cues: 49 (49 library, 0 uisfx), 43 distinct files
+WARN cue 0: fit_dur 6.6s needs a stretch of x0.50, limited to 0.5..2 (pick a closer length)
+WARN ov_mab_clock_tick_1_20080713_wav_934a047b.mp3 is used 3 times: vary the sound
+video: result/mix.mp4
+sfx track: result/mix_sfx_track.wav (before the master gain; for analysis and for stacking under your own mix)
+sfx track at the level it has in the video (-1.5 dB, limiter): result/mix_sfx_track_in_mix_level.wav
+loudness: sfx -23.9 LUFS, final -14.0 LUFS, true peak -2.1 dBTP
+report: result/mix_cue_report.md
+resolved cues: result/mix_resolved_cues.json   (use this one with verify.py, review.py and critique.py)

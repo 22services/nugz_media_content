@@ -83,3 +83,15 @@ drop it from the credit line.
 ### v7 credit line (paste into the reel description) — 11 CC BY sounds, 0 Mixkit SFX
 
 > Sons : BeezleFM (Coins *Small* Sound), daalvinz (wind swish swoosh), EdgardEdition (InsertCoin.wav), f4ngy (Coins Dropping), MeijstroAudio (Deep Cinematic Impact), newagesoup (thick-stamp-nosub.wav), orginaljun (Arcade button 1 click sound.mp3), original_sound (Risers - Horror Whooshes Tension Builder 1.mp3), urupin (Heartbeat.), Vilkas_Sound (VS_Short Whoosh 1.mp3), Vilkas_Sound (VS_Short Whoosh 5.mp3) — Freesound, CC BY.
+
+
+# Audio credits — reel « Levier ESMA ×30 vs ×400 » v1 (2026-12-10)
+
+Music: Mixkit "C.B.P.D" (no attribution required), its drop (13.23 s) on the cut out of the hook, dry end.
+SFX: the user's own TBZ pack (Drive VIDEOS_BRUT: Riser04, Whoosh16, Impact14, Camera07, FX04) plus real
+recordings from Freesound via Openverse (CC0 / CC BY only), every file checked with `earshot realness`.
+Cue sheet, manifest and measurements: `analysis/levier_esma/sound_v1/` (rebuild: `bash scripts/sfx_levier_esma.sh`).
+
+## CC BY — credit REQUIRED (paste into the reel description or a pinned comment)
+
+> Sons : _bepis (Whoosh.wav), BeezleFM (Coins *Small* Sound), CosmicEmbers (fast-swing-air-woosh), daalvinz (wind swish swoosh), EdgardEdition (InsertCoin.wav), f4ngy (Coins Dropping), InspectorJ (Camera Flash, Lift, D.wav), mab (mab-clock-tick-1-20080713.wav), newlocknew (Metal thunder impact_1(8lrs,mltprcssg).wav), orginaljun (Arcade button 1 click sound.mp3), original_sound (Horror Thriller Metallic Impact 1.mp3), original_sound (Risers - Horror Whooshes Tension Builder 1.mp3), SoundFlakes (Tyrael - Sword Swoosh - 01.wav), SoundFlakes (Tyrael - Sword Swoosh - 04.wav), Vilkas_Sound (VS_Short Whoosh 1.mp3), Vilkas_Sound (VS_Short Whoosh 5.mp3), www.bonson.ca (Whoosh_Swish_02.wav), www.bonson.ca (Whoosh_Swish_03.wav) — Freesound, CC BY 4.0/3.0. Musique : Mixkit.
