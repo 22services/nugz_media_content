@@ -4,13 +4,14 @@
   "src": "FACE",
   "a": 86.5,
   "b": 92.02,
-  "tail": 0.8,
+  "tail": 0.0,
   "lines": [
    1,
    2
   ],
   "a_ref": 86.35,
-  "b_ref": 92.16
+  "b_ref": 92.45,
+  "note_v2": "v2: offset of « l'ouvrir » 91.78; 0.67 s hold for the REFUSÉ banner + zoom-through (v1 held 1.2 s on the face)"
  },
  {
   "id": "A03",
@@ -21,7 +22,8 @@
    3
   ],
   "a_ref": 138.0,
-  "b_ref": 141.76
+  "b_ref": 141.83,
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
   "id": "A04",
@@ -32,43 +34,34 @@
    4
   ],
   "a_ref": 142.14,
-  "b_ref": 145.13
+  "b_ref": 145.18,
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
-  "id": "A05a",
+  "id": "A05",
   "src": "DROITE",
-  "a": 145.99,
-  "b": 147.81,
+  "a": 146.27,
+  "b": 150.43,
   "lines": [
    5
   ],
-  "a_ref": 145.64,
-  "b_ref": 147.79,
-  "note": "local minimum between \u00ab chose \u00bb and \u00ab dans \u00bb (envelope, 20 ms steps)"
- },
- {
-  "id": "A05b",
-  "src": "DROITE",
-  "a": 150.13,
-  "b": 150.45,
-  "lines": [
-   5
-  ],
-  "cut_end": "tight",
-  "a_ref": 150.01,
-  "b_ref": 150.5
+  "a_ref": 146.17,
+  "b_ref": 150.43,
+  "note_v2": "v2: the whole sentence « Mais cela ne va changer qu'une seule chose dans le trading des particuliers, c'est la » in one piece; natural 0.3 s pause after « particuliers »; picture cuts to the MARGE card at the start of « marge » (audio continuous)"
  },
  {
   "id": "A05c",
   "src": "DROITE",
-  "a": 150.45,
-  "b": 150.95,
+  "a": 150.43,
+  "b": 150.7,
   "lines": [
    5
   ],
   "cut_start": "tight",
-  "a_ref": 150.5,
-  "b_ref": 150.84
+  "a_ref": 150.43,
+  "b_ref": 150.7,
+  "tail": 0.4,
+  "note_v2": "v2: « marge » 150.43-150.70 (envelope), card held 0.4 s after the word"
  },
  {
   "id": "A06",
@@ -112,8 +105,9 @@
    9
   ],
   "a_ref": 209.43,
-  "b_ref": 214.66,
-  "note": "\u00ab refus\u00e9 \u00bb ends at 214.52 (envelope); Whisper stretched it over the following silence"
+  "b_ref": 214.76,
+  "note": "« refusé » ends at 214.52 (envelope); Whisper stretched it over the following silence",
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
   "id": "A10",
@@ -135,7 +129,8 @@
    11
   ],
   "a_ref": 278.01,
-  "b_ref": 284.07
+  "b_ref": 283.88,
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
   "id": "A12a",
@@ -146,7 +141,8 @@
    12
   ],
   "a_ref": 115.44,
-  "b_ref": 118.39
+  "b_ref": 118.15,
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
   "id": "A12b",
@@ -156,8 +152,10 @@
   "lines": [
    12
   ],
-  "a_ref": 228.04,
-  "b_ref": 230.31
+  "a_ref": 228.05,
+  "b_ref": 229.5,
+  "tail": 0.0,
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
   "id": "A13",
@@ -168,7 +166,8 @@
    13
   ],
   "a_ref": 44.4,
-  "b_ref": 46.38
+  "b_ref": 46.25,
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
   "id": "A14",
@@ -179,7 +178,8 @@
    14
   ],
   "a_ref": 379.39,
-  "b_ref": 386.97
+  "b_ref": 385.97,
+  "note_v2": "v2: « de marge » ends 385.75; v1 cut at 386.97 left 1.2 s of silence before line 15 (user: 'blank of 1 sec')"
  },
  {
   "id": "A15a",
@@ -203,7 +203,8 @@
   ],
   "cut_start": "tight",
   "a_ref": 357.79,
-  "b_ref": 361.74
+  "b_ref": 361.82,
+  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
   "id": "A16",
@@ -222,22 +223,49 @@
   "a": 479.42,
   "b": 481.18,
   "lines": [
-   17
+   17,
+   18
   ],
   "a_ref": 479.17,
-  "b_ref": 481.18,
-  "note": "Whisper gave \u00ab Mais \u00bb zero length at 479.42; speech onset measured at 479.27"
+  "b_ref": 484.62,
+  "note": "Whisper gave « Mais » zero length at 479.42; speech onset measured at 479.27",
+  "tail": 0.0,
+  "note_v2": "v2: line 18 restored (same take 3): « Parce qu'avoir un gros levier, ça ne t'oblige pas à l'utiliser à fond. » ends 484.40"
  },
  {
-  "id": "A19",
-  "src": "FACE",
+  "id": "A19a",
   "a": 190.5,
-  "b": 197.72,
-  "tail": 0.35,
+  "b": 191.15,
+  "a_ref": 190.25,
+  "b_ref": 191.37,
+  "src": "FACE",
   "lines": [
    19
   ],
-  "a_ref": 190.25,
-  "b_ref": 197.68
+  "note_v2": "v2: A19 split at its two pauses (0.6 s after « selon toi », 0.8 s after « nécessaires ? ») with punch-in cuts"
+ },
+ {
+  "id": "A19b",
+  "a": 191.75,
+  "b": 195.85,
+  "a_ref": 191.65,
+  "b_ref": 196.05,
+  "src": "FACE",
+  "lines": [
+   19
+  ],
+  "note_v2": "v2: A19 split at its two pauses (0.6 s after « selon toi », 0.8 s after « nécessaires ? ») with punch-in cuts"
+ },
+ {
+  "id": "A19c",
+  "a": 196.68,
+  "b": 197.55,
+  "a_ref": 196.58,
+  "b_ref": 198.03,
+  "src": "FACE",
+  "lines": [
+   19
+  ],
+  "note_v2": "v2: A19 split at its two pauses (0.6 s after « selon toi », 0.8 s after « nécessaires ? ») with punch-in cuts"
  }
 ]

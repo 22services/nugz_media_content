@@ -82,6 +82,18 @@ container with `bash scripts/setup_sound_tools.sh`. Workflow for every reel's SF
 - A music track's own structure is an edit tool: C.B.P.D drops at 13.23 s and breaks at 64.6–66.2 s; offset
   so the drop lands on the cut out of the hook and the break on the reel's worst moment (« tu perds 250 € »).
 
+**Lessons from the user's review of « Levier ESMA » v1 (8/10, 2026-12-10) — fixed in v2:**
+- "Delete the echo on my voice": measure it with `.claude/skills/nugz-reel-editor/scripts/echo_meter.py RAW MASTER
+  exports/v8_arcade_sfx/voice_v8.wav`. Cause here: the chest lav's +4–6.6 dB at 100–315 Hz (vs the accepted v8 voice)
+  and the compressors lifting the room tail 6 dB. Fix: `voice_master.py chain --preset lav2 --gain 26 --post-gain 7`
+  (match EQ + downward expander). VoiceFixer (AI restore) tried too: no drier, artefacts.
+- Dead air: out points from the speech envelope (Whisper stretches a take's last word over the silence after it),
+  0.18–0.25 s after the last phoneme; `cut_check.py VOICE timeline.json` must show no silence ≥ 0.4 s at a cut.
+- Never cut a clause out of a sentence, no freeze frame, no jump cut on the same framing; frame every line on the eyes.
+- The hook leaves on its last word + ~0.6 s, with a zoom-through into the next scene.
+- Don't drop a line that carries the argument without asking (line 18 was needed).
+- Gemini A/B: one version per request; several versions in one file are rated by position.
+
 Every sound must be caused by something on screen (tokens = real coins, joystick = a real stick click).
 Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).
 

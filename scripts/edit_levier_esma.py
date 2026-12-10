@@ -56,21 +56,25 @@ ITEMS = [
  dict(seg="A01", scene="hook", cap="Et si | je te disais | qu'en Europe, | tu peux | préparer | un trade | avec | même pas | *10 €* | de risque… | et ne même pas | pouvoir | *l'ouvrir ?*"),
  dict(seg="A03", scene="esma", cap="En Europe, | les brokers | *CFD* | régulés | limitent | l'effet de levier | à *×30.*"),
  dict(seg="A04", scene="lev", cap="Hors | de ce cadre, | l'effet de levier | peut parfois | monter | à *×400.*"),
- dict(seg="A05a", scene="cam", cam="DROITE_L", cap="Mais | cela ne va | changer | qu'une | *seule* | chose"),
- dict(seg="A05b", scene="cam", cam="DROITE_L", push=1.12, cap="c'est la"),
- dict(gap=0.30, src="DROITE", scene="freeze", cam="DROITE_L", push=1.12),
- dict(seg="A05c", scene="card_marge", tail=0.55),
+ # v2: line 5 in one piece (v1 cut « dans le trading des particuliers » and froze a frame), tighter DROITE framing
+ dict(seg="A05", scene="cam", cam="DROITE_S", push=1.10, push_at=("A05", "seule"),
+      cap="Mais | cela ne va | changer | qu'une | *seule* | chose | dans le trading | des *particuliers,* | c'est la"),
+ dict(seg="A05c", scene="card_marge"),
  dict(seg="A06", scene="arc1"), dict(seg="A07", scene="arc1"), dict(seg="A08", scene="arc1"),
  dict(seg="A09", scene="arc1"), dict(seg="A10", scene="arc1"), dict(seg="A11", scene="arc1"),
  dict(seg="A12a", scene="cam", cam="FACE_XS", text12=True),
- dict(gap=0.30, src="DROITE", scene="card_change"),
- dict(seg="A12b", scene="card_change", tail=0.30),
+ dict(seg="A12b", scene="card_change"),
  dict(seg="A13", scene="cam", cam="GAUCHE_S", darken=True, cap="Mais | cette | liberté | peut | devenir | *dangereuse.*"),
  dict(seg="A14", scene="arc4"), dict(seg="A15a", scene="arc4"),
- dict(gap=0.25, src="DROITE", scene="arc4"), dict(seg="A15b", scene="arc4"),
+ dict(gap=0.15, src="DROITE", scene="arc4"), dict(seg="A15b", scene="arc4"),
  dict(seg="A16", scene="cam", cam="GAUCHE_S", cap="C'est exactement | pour ça | que l'Europe | *limite* | l'effet de levier."),
- dict(seg="A17", scene="cam", cam="DROITE_L", inset=True, tail=0.30, cap="Mais | ça *freine* | aussi | ceux qui | *maîtrisent* | le risque."),
- dict(seg="A19", scene="cam", cam="FACE_S", cta=True, cap="Alors, | selon toi, | l'Europe | doit-elle | laisser | plus de *libertés* | aux particuliers, | ou ces limites | sont *nécessaires ?* | Dis-le-nous | en commentaire."),
+ # v2: line 18 restored (same take): the inset slider goes up to ×100 on line 17 and back down to ×5 on « à fond »
+ dict(seg="A17", scene="cam", cam="DROITE_M", inset=True,
+      cap="Mais | ça *freine* | aussi | ceux qui | *maîtrisent* | le risque. | Parce qu'avoir | un gros *levier,* | ça ne t'oblige pas | à l'utiliser | *à fond.*"),
+ # v2: line 19's two pauses tightened, the cuts hidden by alternating framings (punch-in 1.10)
+ dict(seg="A19a", scene="cam", cam="FACE_S", cap="Alors, | selon toi,"),
+ dict(seg="A19b", scene="cam", cam="FACE_S", zoom=1.10, cap="l'Europe | doit-elle | laisser | plus de *libertés* | aux particuliers, | ou ces limites | sont *nécessaires ?*"),
+ dict(seg="A19c", scene="cam", cam="FACE_S", cta=True, cap="Dis-le-nous | en commentaire."),
 ]
 
 def norm(w):
@@ -137,6 +141,10 @@ def wt(seg_id, token, nth=0):
     if len(hits) <= nth: print(f"  ! word '{token}' not found in {seg_id}", file=sys.stderr)
     return hits[nth] if len(hits) > nth else it["t0"] + 0.3
 def item(seg_id): return next(i for i in ITEMS if i.get("seg") == seg_id)
+# anim n°5 inset: reel time -> clip time (clip: ×1 until 0.9 s, ×100 0.9-2.6 s, back to ×5 after 2.6 s)
+_i17 = item("A17")
+INSET_MAP = ([_i17["t0"], wt("A17", "maitrise"), wt("A17", "levier") + 0.3, wt("A17", "fond") - 0.05, _i17["t0"] + _i17["dur"]],
+             [0.0, 1.5, 1.9, 2.65, 3.4])
 
 # ------------------------------------------------------------------ drawing helpers
 def text_c(img, xy, s, f, fill, kind="label", anchor="mm", stroke=0, stroke_fill=None, log=True):
@@ -195,7 +203,9 @@ CAMS = {   # framing from PLAN: (src, crop x, y, w, h, face centre in the crop a
     "FACE_S":   ("FACE",   380, 965, 1640, 2916, (0.50, 0.30)),    # serré épaules
     "FACE_XS":  ("FACE",   640, 1250, 1137, 2021, (0.50, 0.30)),   # très serré visage (l'accent)
     "GAUCHE_S": ("GAUCHE", 432, 758, 1728, 3072, (0.52, 0.30)),    # serré
-    "DROITE_L": ("DROITE", 232, 412, 1928, 3428, (0.78, 0.46)),    # large (bureau + écran)
+    "DROITE_L": ("DROITE", 232, 412, 1928, 3428, (0.78, 0.46)),    # large (bureau + écran) — v1, the user found it odd
+    "DROITE_S": ("DROITE", 920, 1182, 1240, 2204, (0.51, 0.36)),   # v2 line 5: serré, eyes on the upper third, monitor edge behind
+    "DROITE_M": ("DROITE", 560, 894, 1600, 2844, (0.74, 0.38)),    # v2 lines 17-18: face right, room on the left for the inset
 }
 GRADE = ("curves=all='0/0 0.25/0.2 0.5/0.42 0.75/0.6 1/0.72',"
          "colorbalance=rs=0.04:gs=0.01:bs=-0.06:rm=0.05:gm=0.02:bm=-0.05,eq=saturation=1.08")
@@ -344,7 +354,7 @@ def build_arc4():
     i14 = item("A14"); t_ent = wt("A14", "entier") + 0.35; n1 = round((t_ent - i14["t0"]) * FPS)
     C["A14a"] = (Clip(clip_path("s4"), 3.4, 1.0, n1 + 2), n1)
     n2 = i14["n"] - n1; C["A14b"] = Clip(clip_path("s6"), 0.0, min(1.0, 4.0 / (n2 / FPS)), n2 + 2)
-    i15a = item("A15a"); gap = next(i for i in ITEMS if i.get("gap") == 0.25)
+    i15a = item("A15a"); gap = next(i for i in ITEMS if i.get("gap") == 0.15)
     C["A15a"] = Clip(clip_path("s5"), 2.4, 1.0, i15a["n"] + gap["n"] + 2)
     i15b = item("A15b"); C["A15b"] = Clip(clip_path("s6"), 4.0, min(1.0, 4.0 / i15b["dur"]), i15b["n"] + 2)
     return C
@@ -505,8 +515,9 @@ def frames_of(it):
     elif sc == "cam":
         it_dark = it.get("darken"); push = it.get("push", 1.0)
         for k, arr in enumerate(cam_frames(it["cam"], it["a"], it["n"])):
-            t = k / FPS; z = 1.0
-            if it.get("push"): z = 1.0 + (push - 1.0) * ease_out(t / 0.12)
+            t = k / FPS; z = it.get("zoom", 1.0)
+            if it.get("push_at"): z = 1.0 + (push - 1.0) * ease((it["t0"] + t - wt(*it["push_at"])) / 0.6)
+            elif it.get("push"): z = 1.0 + (push - 1.0) * ease_out(t / 0.12)
             if it["cam"] == "FACE_XS": z = 1.0 + 0.06 * ease(t / it["dur"])
             dk = 0.8 * ease(t / 0.8) if it_dark else 0.0
             yield cam_out(arr, it["cam"], z, dk)
@@ -528,11 +539,26 @@ def frames_of(it):
     elif sc == "arc4":
         for k in range(it["n"]): yield scene_arc4(it, k, ARC4)
 
+ZT = 7   # frames of the zoom-through (≈ 0.23 s) on each side of the hook -> ESMA cut
+def zoom_blur(fr, z, blur, dim):
+    w2, h2 = W / z, H / z; x0, y0 = (W - w2) / 2, (H - h2) * 0.42
+    im = fr.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w2, y0 + h2))
+    if blur > 0.5: im = im.filter(ImageFilter.GaussianBlur(blur))
+    return Image.blend(im, Image.new("RGB", (W, H), (0, 0, 0)), dim) if dim > 0 else im
+def transition(fr, it, k):
+    """v2: the hook no longer sits on the face: last 7 frames rush forward (zoom 1 -> 1.9, blur), the ESMA card
+    lands out of the same motion (zoom 1.5 -> 1, blur -> 0)."""
+    if it["scene"] == "hook" and k >= it["n"] - ZT:
+        p = (k - (it["n"] - ZT) + 1) / ZT; return zoom_blur(fr, 1 + 0.9 * p * p, 22 * p, 0.25 * p)
+    if it["scene"] == "esma" and k < ZT:
+        p = 1 - k / ZT; return zoom_blur(fr, 1 + 0.5 * p * p, 18 * p, 0.0)
+    return fr
+
 INSET = (110, 330, 560, 1130)       # anim n°5 inset (rounded), left, inside the safe area
 def overlay(fr, it, k):
     T = it["t0"] + k / FPS; NOW[0] = T
     if it["scene"] == "hook":
-        t_ouv = wt("A01", "ouvrir") + 0.25
+        t_ouv = wt("A01", "ouvrir") + 0.12
         if T < t_ouv: fr = draw_caption(fr, T)
         else: fr = banner(fr, T, t_ouv, [("ORDRE REFUSÉ", WHITE), ("FONDS INSUFFISANTS", RED)], CAP_Y, emo="❌")
         return fr
@@ -541,7 +567,7 @@ def overlay(fr, it, k):
         return banner(fr, T, tm, [("MÊME TAILLE", WHITE), ("= MÊME RÉSULTAT", DA)], CAP_Y)
     if it.get("inset"):
         x0, y0, x1, y1 = INSET; iw, ih = x1 - x0, y1 - y0
-        sp = (k / FPS) * 2.0                                       # anim n°5 at 2x: up to ×100, back down to ×5
+        sp = float(np.interp(T, *INSET_MAP))                       # anim n°5 clip time: ×100 on line 17, ×5 on « à fond »
         f5 = INS.get(min(int(sp * FPS), len(INS.fr) - 1)).resize((iw, ih), Image.LANCZOS)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         g = ImageDraw.Draw(lay)
@@ -553,7 +579,7 @@ def overlay(fr, it, k):
         pix(lay, ((x0 + x1) // 2, y0 + 60), "LEVIER " + lab, 30, col)
         base = fr.convert("RGBA"); base.alpha_composite(lay); fr = base.convert("RGB")
     if it.get("cta"):
-        tc = wt("A19", "dis") - 0.05
+        tc = wt("A19c", "dis") - 0.05
         if T >= tc: return banner(fr, T, tc, [("Envoie ça au pote", WHITE), ("qui trade avec ×400", DA)], CAP_Y, emo="👇")
     return draw_caption(fr, T)
 
@@ -579,6 +605,7 @@ if __name__ == "__main__":
             if prev_t and k not in want:
                 if k > max(want): break
                 continue
+            fr = transition(fr, it, k)
             fr = overlay(fr, it, k)
             # DA flash into / out of the arcade scenes
             if it["scene"] in ("arc1", "arc4") and ITEMS[ITEMS.index(it) - 1]["scene"] not in ("arc1", "arc4") and k < 5:
@@ -597,12 +624,16 @@ if __name__ == "__main__":
     AUD = {s: load(s) for s in ("FACE", "GAUCHE", "DROITE")}
     ROOM = {"DROITE": (232.0, 248.0), "FACE": (99.0, 108.0), "GAUCHE": (50.0, 64.0)}   # quiet stretches between takes
     out = np.zeros(int(round(TOTAL * SR)) + SR, np.float32)
-    for it in ITEMS:
+    for j, it in enumerate(ITEMS):
         i0 = int(round(it["t0"] * SR)); n = int(round(it["dur"] * SR))
+        nx = ITEMS[j + 1] if j + 1 < len(ITEMS) else {}; pv = ITEMS[j - 1] if j else {}
+        joined_in = "seg" in it and pv.get("src") == it["src"] and "seg" in pv and abs(pv["b"] - it["a"]) < 1e-6
+        joined_out = "seg" in it and nx.get("src") == it["src"] and "seg" in nx and abs(it["b"] - nx["a"]) < 1e-6
         if "seg" in it: x = AUD[it["src"]][int(round(it["a"] * SR)): int(round(it["a"] * SR)) + n].copy()
         else: a, _ = ROOM[it["src"]]; x = AUD[it["src"]][int(a * SR): int(a * SR) + n].copy()
         f = min(len(x) // 2, int(0.011 * SR)); r = np.linspace(0, 1, f)
-        x[:f] *= r; x[len(x) - f:] *= r[::-1]                         # 11 ms de-click fades on every cut
+        if not joined_in: x[:f] *= r                                  # 11 ms de-click fades on every real cut
+        if not joined_out: x[len(x) - f:] *= r[::-1]
         out[i0: i0 + len(x)] += x
     out = out[: int(round(TOTAL * SR))]
     with wave.open(os.path.join(OUTDIR, "voice_raw.wav"), "w") as w:

@@ -19,6 +19,8 @@ skill if they differ. Bundled here:
 - `scripts/safe_zone.py` — TikTok / Reels / Shorts dead zones: spec, overlay, contact sheet, box checker
 - `scripts/drive_fetch.sh` — download a big video from Drive (link-shared) into `original/<reel>/`, read-only
 - `scripts/upload_master.sh` — the encode settings of the file that gets posted, and the check that a file meets them
+- `scripts/cut_check.py` — every silence ≥ 0.4 s at a cut, and every cut that clips a sentence end or leaves dead air
+- `scripts/echo_meter.py` — the voice's « echo » in numbers: decay after phrase ends, room tail, boxiness vs an accepted voice
 - `references/script_doc.md` (read before planning), `references/safe_zones.md` (before placing any
   text), `references/da_and_sound.md` (before the animation, caption and sound passes)
 
@@ -50,10 +52,17 @@ skill if they differ. Bundled here:
    *complete* take, and flags takes that don't match the script. Look at every flag: listen-check by
    transcript, and when two takes are both complete, prefer the cleaner one only if the doc's VOIX
    note (pause, emphasis) is better respected — say which you took and why.
-3. Refine cut points on the audio, not only on word times: start ~0.1 s before the first phoneme,
-   end after the breath/tail, cut in silence (zero-crossing, 10–12 ms fades), keep the pauses the
-   VOIX column asks for (« 0,3 s de silence avant … »). The slate, the clap, « garde » and the 2 s /
-   1 s holds never reach the reel.
+3. Refine cut points on the **speech envelope** (10 ms frames, 120 Hz–6 kHz), never on Whisper's
+   word times alone: Whisper stretches the last word of a take over the silence after it (« marge. »
+   385.66–386.78 when the voice stopped at 385.75: the 1.2 s « blank » between lines 14 and 15 of
+   Levier ESMA v1). In = ~0.1 s before the first phoneme. Out = **0.18–0.25 s after the last phoneme**:
+   less clips the sentence's end (« you switch to the next line too quickly »), more is dead air.
+   Cut in silence with 10–12 ms fades, but **no fade where two pieces are contiguous in the same
+   take** (a picture cut on a continuous sentence: the audio must run through untouched). Keep the
+   pauses the VOIX column asks for (« 0,3 s de silence avant … »), nothing longer: between two lines
+   the voice gap is ~0.3–0.4 s. The slate, the clap, « garde » and the 2 s / 1 s holds never reach the reel.
+   **Never cut words out of a sentence** to save time (v1 dropped « dans le trading des particuliers »
+   from line 5: the user heard a sentence that never ends). Cut whole lines, and only with the user.
 4. Build the cut list in script order: each piece = file, in/out, line(s), angle, framing from PLAN
    (très serré / serré / large → crop), zooms and punch-ins from MONTAGE. Check the total against the
    target duration; over the limit → drop the « ligne coupable » first. Estimate the duration as
@@ -62,10 +71,28 @@ skill if they differ. Bundled here:
    70 s is a decision for the user, raised before the animations are built, not after.
    A pause the VOIX column asks for but the take doesn't have (« 0,3 s avant … ») can be made by
    splitting the take there and inserting room tone from the same block, hidden by the punch-in or
-   cut the MONTAGE note puts on that word.
+   cut the MONTAGE note puts on that word — **never with a freeze frame or a jump cut on the same
+   framing** (v1 line 5: jump cut + 0.3 s freeze = « the plan is strange »). If the actor already
+   paused nearby (e.g. after the previous clause), use his pause.
+   **Don't drop a « ligne coupable » on your own** when it carries the argument: v1 cut line 18
+   (« ça ne t'oblige pas à l'utiliser à fond ») to save 3 s and the user: « the video has no sense if
+   we remove it ». Being 2–5 s over the target is better than a broken argument: say it, and let the
+   user choose.
+   Long rhetorical pauses inside a line (> 0.5 s, e.g. after a question) are tightened to ~0.3 s by
+   splitting the take and alternating framings (1.0 ↔ 1.10 punch-in), never by a cut on the same framing.
 5. Picture check before anything else: a contact sheet of the cut (one frame per piece) — are the
    angles right, eyes in the y 420–1000 band, props (post-it…) where the doc says, colour matched
-   across blocks (same tone-map / grade)?
+   across blocks (same tone-map / grade)? Every framing is a **choice per line**: frame the face on
+   the eyes band with the background that line needs (v1's DROITE « large » put the face low in a
+   corner under the monitors: « strange plan »). A wide framing only where something else must
+   share the frame (an inset, a prop), and even then the eyes stay in the band.
+6. Run `cut_check.py voice_raw.wav timeline.json` on the assembled voice: 0 silences ≥ 0.4 s at a
+   cut, no CLIPPED ending, no DEAD AIR, unless a VOIX note asks for that pause (say which).
+7. **The hook's end is the most watched second of the reel**: don't hold on the face after the last
+   word (v1 held 1.2 s under the « ORDRE REFUSÉ » banner: « too big blank, awkward »). Show the hook's
+   payoff text on the last word, keep ~0.6 s after it for reading, and leave with a motion
+   transition (zoom-through / whip with blur into the next scene, whoosh peaking on the cut, the
+   music drop on the next frame) — never a plain cut after a pause.
 
 ## 3. Picture: animations, cards, images, captions
 
@@ -97,7 +124,12 @@ skill if they differ. Bundled here:
 ## 4. Sound
 
 Follow `references/da_and_sound.md` and the repo's Sound kit: voice remaster (`voice_master.py`, re-
-measured on this shoot), music after the hook ~15 dB under the voice, SFX from the MONTAGE sound
+measured on this shoot), then **`echo_meter.py RAW MASTERED REFERENCE`** before any mix: the master
+must not decay slower or carry a louder room tail than the raw (compression + make-up gain lift the
+room between words: that is the « echo » the user hears), and its 100–400 Hz must sit within +3 dB of
+an accepted voice (exports/v8_arcade_sfx/voice_v8.wav). A chest-worn lav needs preset `lav2` (match EQ
+−6 dB at 160 Hz, −3 dB at 100/280 Hz + downward expander). AI de-reverb (UVR, WPE, VoiceFixer) was tried
+on two shoots and never helped: the « echo » of these rooms is colour, not a reverb tail. Music after the hook ~15 dB under the voice, SFX from the MONTAGE sound
 words (real recordings, Earshot realness on every pick), Real SFX mix + critique until PASS, and the
 user's rule: no effect within ~7 dB of the mix while the voice talks (measure it). Freeze the result
 in `analysis/<reel>/sound_vN/`.
@@ -105,13 +137,17 @@ in `analysis/<reel>/sound_vN/`.
 ## 5. Check, then deliver
 
 Before showing anything:
-- duration vs target; every script line present once, in order; no slate/clap/« garde » audible;
+- duration vs target; every script line present once, in order, **each sentence complete**; no
+  slate/clap/« garde » audible; `cut_check.py` clean (no dead air at cuts, no clipped endings);
+- echo_meter: the voice master no roomier than the raw, 100–400 Hz within +3 dB of the reference;
 - every on-screen number equals the doc's fact-check section; no broker name or logo;
 - `safe_zone.py boxes` = 0 violations and the overlay sheet looked at;
 - sound: critique PASS, SFX-under-voice measurement, −14 LUFS, true peak ≤ −1 dBTP;
 - `upload_master.sh check FINAL.mp4` → UPLOAD MASTER OK (1080×1920, 30 fps CFR, H.264 High ≥ 15 Mb/s,
   SDR BT.709, AAC 48 kHz, faststart);
 - a final contact sheet + a Gemini review when the quota allows (trust it on voice/music/pacing only).
+  For A/B listening, send **one version per request** (absolute ratings): with several versions in one
+  file, both Gemini models rated by position (the last one heard won in both orders).
 
 Deliver `exports/<reel>/<reel>_vN.mp4` with `SendUserFile`, plus a short note: what the doc asked
 and was done, takes chosen where it was a judgement call, anything not done and why, and the CC BY
@@ -124,4 +160,17 @@ the folder as parent and a file reference) — do it when the user says yes. Com
 cut list, sound folder and analysis (never media) and push to the session branch.
 
 When the user gives feedback ("SFX too loud", "voice echo", "caption hidden"), fix the cause, re-
-measure, bump the version, and write the lesson into `CLAUDE.md` so the next reel starts from it.
+measure, bump the version, and write the lesson into `CLAUDE.md` and into this skill so the next reel
+starts from it.
+
+## Mistakes the user has already caught (don't repeat them)
+
+| Feedback | Cause | Rule now |
+|---|---|---|
+| « Delete the echo on my voice » (Levier ESMA v1, after « make it louder ») | lav on the chest: +4–6.6 dB at 100–315 Hz vs the accepted voice; the compressors + post-gain lifted the room tail 6 dB | `lav2` chain (match EQ + expander), checked with `echo_meter.py` |
+| « Just after the hook the camera is still on me, too big blank » | hook segment kept 1.2 s after « l'ouvrir » | ~0.6 s after the last word, then a zoom-through into the next scene |
+| « Line 5, the plan is strange, I never ended my sentences » | wide DROITE framing (face in a corner) + a clause cut out + jump cut + freeze frame | whole sentences; framed on the eyes; no freeze, no same-framing jump cut |
+| « Line 14 to 15, a blank of 1 sec » | out point taken from Whisper's stretched last word | out points from the envelope, `cut_check.py` |
+| « Line 18, keep it, the video has no sense without it » | the « ligne coupable » dropped without asking | ask before dropping a line that carries the argument |
+| SFX too loud vs the voice (reel 1, v7) | effects at the voice's level | no effect within ~7 dB of the mix while the voice talks (`sfx_vs_voice.py`) |
+| Captions under the apps' buttons (reel 1, v2–v8) | captions at y 1470–1830 | safe zones, `safe_zone.py boxes` = 0 |

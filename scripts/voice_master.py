@@ -53,7 +53,54 @@ PRESETS = {
         "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5",
         "alimiter=limit=0.89:level=false",
     ]),
+    # lav2: Levier ESMA v2, after the user's "delete the echo on my voice" (v1 = lav). Two measured causes:
+    # (1) long-term spectrum vs the accepted reel-1 v8 voice (speech frames, 1/3 octave, 0 dB at 1 kHz): the chest-worn lav
+    #     carried +4..+6.6 dB at 100-315 Hz (chest resonance + small-room build-up) = the "boxy / hollow / distant" every
+    #     blind Gemini note named; (2) the two compressors + post-gain slowed the decay after each word (-25 -> -20 dB/100 ms)
+    #     and lifted the room tail 6 dB (tail 80-250 ms after a phrase: -39.8 -> -33.8 dB re speech). Fix: match EQ
+    #     (within +-3 dB of v8 from 125 Hz to 8 kHz) + the downward expander of expand() after the chain (decay -29.6 dB/100 ms,
+    #     tail -40 dB, room floor -54 dB). AI de-reverb (VoiceFixer modes 0/1) was tried again: rated no drier, artefacts.
+    "lav2": ",".join([
+        "highpass=f=80:poles=2,highpass=f=80:poles=2",
+        "equalizer=f=100:t=q:w=1.0:g=-3",                # lav chest thump
+        "equalizer=f=160:t=q:w=1.0:g=-6",                # chest resonance
+        "equalizer=f=280:t=q:w=1.2:g=-3",                # small-room boxiness
+        "equalizer=f=480:t=q:w=1.0:g=-4",
+        "equalizer=f=2000:t=q:w=1.0:g=-2.5",             # nasal edge the 3 kHz boost would exaggerate
+        "equalizer=f=3000:t=q:w=0.8:g=2.5",
+        "equalizer=f=6000:t=q:w=1.0:g=1.5",
+        "highshelf=f=11000:g=3",
+        "deesser=i=0.4:m=0.5:f=0.55:s=o",
+        "acompressor=threshold=-24dB:ratio=3:attack=5:release=60:knee=3:makeup=2",
+        "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5",
+        "alimiter=limit=0.89:level=false",
+    ]),
 }
+EXPAND = {"lav2": dict(below=22.0, ratio=2.5, rng=16.0)}   # presets that end with the downward expander
+
+
+def expand(path, below=22.0, ratio=2.5, rng=16.0, att=0.003, rel=0.070, hold=0.040, look=0.006):
+    """Downward expander (in place): frames more than `below` dB under the speech level (median of the loudest 40 %
+    of 2 ms frames) are pushed down `ratio`:1, at most `rng` dB; opens in 3 ms with 6 ms look-ahead (no clipped
+    onsets), holds 40 ms and closes in 70 ms (word ends keep their natural decay, the room after them goes)."""
+    import numpy as np
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                                     capture_output=True, check=True).stdout, np.float32).astype(np.float64)
+    h = int(0.002 * SR); n = len(x) // h
+    e = 10 * np.log10(np.mean(x[:n * h].reshape(n, h) ** 2, 1) + 1e-12)
+    T = np.median(e[e > np.percentile(e, 60)]) - below
+    g = np.clip((e - T) * (ratio - 1), -rng, 0.0)
+    out = np.empty(n); cur = 0.0; hc = 0; a = np.exp(-0.002 / att); r = np.exp(-0.002 / rel); hn = int(hold / 0.002)
+    for i in range(n):
+        t = g[i]
+        if t >= cur: cur = a * cur + (1 - a) * t; hc = hn
+        elif hc > 0: hc -= 1
+        else: cur = r * cur + (1 - r) * t
+        out[i] = cur
+    L = int(look / 0.002); out = np.concatenate([out[L:], np.full(L, out[-1])])
+    gs = np.repeat(10 ** (out / 20), h); gs = np.concatenate([gs, np.full(len(x) - len(gs), gs[-1])])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s24le", path],
+                   input=(x * gs).tobytes(), check=True)
 
 
 def run(cmd):
@@ -79,6 +126,7 @@ def chain(inp, out, preset, gain=0.0, post_gain=0.0):
         af = af.replace("alimiter=limit=0.89:level=false", f"volume={post_gain}dB,alimiter=limit=0.89:attack=2:release=40:level=false")
     run(["ffmpeg", "-v", "error", "-y", "-i", inp, "-af", (f"volume={gain}dB," if gain else "") + af, "-ac", "1", "-ar", str(SR),
          "-c:a", "pcm_s24le", out])
+    if preset in EXPAND: expand(out, **EXPAND[preset])
 
 
 if __name__ == "__main__":

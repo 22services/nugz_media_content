@@ -3,8 +3,9 @@
 
   python3 -I scripts/levier_esma_sound.py analysis/levier_esma/sound_v1 <work_dir>
 
-Reads exports/levier_esma/timeline.json (the edit's own word times) and exports/levier_esma/voice_lav.wav
-(voice_raw.wav through `voice_master.py chain --preset lav --gain 26 --post-gain 6`). Writes into <work_dir>:
+Reads exports/levier_esma/timeline.json (the edit's own word times) and the remastered voice $VOICE_WAV
+(v2: exports/levier_esma/voice_lav2.wav = voice_raw.wav through `voice_master.py chain --preset lav2 --gain 26
+--post-gain 7`, the de-echoed chain; v1 used voice_lav.wav, preset lav, post-gain 6). Writes into <work_dir>:
   voice.wav  the remastered voice on the reel timeline (speech stem)
   music.wav  Mixkit « C.B.P.D » (96 BPM): its drop (13.23 s) on the hook's last cut, ~16 dB under the voice,
              ducked, arcade sections shelved (v6 lesson), dips under the word cards, dry end (« fin sèche »)
@@ -73,7 +74,7 @@ for name, (src, fc) in HP_SRC.items():
              "-ar", "48000", dst])
 
 # ---------------------------------------------------------------- stems
-voice = decode(os.path.join(ROOT, "exports/levier_esma/voice_lav.wav"))[:N]
+voice = decode(os.environ.get("VOICE_WAV", os.path.join(ROOT, "exports/levier_esma/voice_lav2.wav")))[:N]
 voice = np.pad(voice, (0, N - len(voice)))
 write(os.path.join(WORK, "voice.wav"), voice)
 
@@ -97,9 +98,8 @@ def dip_at(t1, t2, depth, r=0.05):
     k1, k2, rr = int(t1 * SR), int(t2 * SR), int(r * SR)
     dip[k1:k2] = np.minimum(dip[k1:k2], depth)
     dip[k1 - rr:k1] = np.minimum(dip[k1 - rr:k1], np.linspace(1, depth, rr)); dip[k2:k2 + rr] = np.minimum(dip[k2:k2 + rr], np.linspace(depth, 1, rr))
-freeze = next(it for it in TL["items"] if it["scene"] == "freeze")
-dip_at(freeze["t0"], ITEM["A06"]["t0"] - 0.05, 0.15)              # « MARGE »: the boom lands in near-silence
-card = next(it for it in TL["items"] if it["scene"] == "card_change" and "seg" not in it)
+dip_at(ITEM["A05c"]["t0"] - 0.25, ITEM["A06"]["t0"] - 0.05, 0.15)   # « MARGE »: the boom lands in near-silence
+card = next(it for it in TL["items"] if it["scene"] == "card_change")
 dip_at(card["t0"] - 0.03, card["t0"] + 0.45, 0.12)                    # « SEULE LA MARGE CHANGE » slam
 mask = np.repeat(act, hop)[:N] > 0; v_rms = np.sqrt(np.mean(voice[: len(mask)][mask] ** 2))
 m_rms = np.sqrt(np.mean(music[i0:] ** 2)) + 1e-9
@@ -152,8 +152,13 @@ for k, p in F.items():
         if not alt: sys.exit(f"missing {p}")
         F[k] = os.path.join(os.path.dirname(p), alt[0])
 
-t_ouv = wt("A01", "ouvrir"); t_ban = t_ouv + 0.25
-i5 = next(it for it in TL["items"] if it.get("seg") == "A17")
+t_ouv = wt("A01", "ouvrir"); t_ban = t_ouv + 0.12                    # v2: banner 0.12 s after « ouvrir » (edit)
+# anim n°5 inset (edit's INSET_MAP): clip time 0 at A17, 1.5 on « maîtrise », 1.9 at « levier »+0.3, 2.65 at « fond »-0.05;
+# the clip shows ×100 from 0.9 and ×5 from 2.6
+i17 = ITEM["A17"]; t_ma, t_le, t_fo = wt("A17", "maitrise"), wt("A17", "levier") + 0.3, wt("A17", "fond") - 0.05
+t_x100 = i17["t0"] + 0.9 / 1.5 * (t_ma - i17["t0"]); t_x5 = t_le + (2.6 - 1.9) / (2.65 - 1.9) * (t_fo - t_le)
+# v1 times that were hard-coded on the picture (arcade clips) -> now relative to their item, whose start moved in v2
+R = lambda seg, dt: T(seg) + dt
 C = [  # (t, label, file, role, gain_db, extra)
  # hook: slow zoom under tension, dead stop on « ouvrir », the platform error in a tunnel
  (t_ouv - 4.25, "slow zoom: tension builds (stretched x2)", "tension", "riser", -3, dict(anchor="start", fit_dur=6.6, max_dur=4.35, fade_out=0.12)),
@@ -163,7 +168,7 @@ C = [  # (t, label, file, role, gain_db, extra)
  (t_ban, "ORDRE REFUSÉ: steel impact (TBZ)", "steel_tbz", "hit", -5, dict(anchor="arrive", highpass=140)),
  (T("A03"), "cut to image 1 + beat drop (TBZ whoosh)", "whoosh_tbz", "whoosh", -5, dict(anchor="peak")),
  (T("A04"), "image 2 slides in", "bamboo", "whoosh", -3, dict(anchor="peak")),
- (T("A05a"), "image -> face", "wh1", "whoosh", -5, dict(anchor="peak")),
+ (T("A05"), "image -> face", "wh1", "whoosh", -5, dict(anchor="peak")),
  (T("A05c") - 0.02, "into « MARGE »: reverse swell", "swell1_hp", "whoosh", -5, dict(anchor="peak", fit_dur=0.55)),
  (T("A05c"), "« MARGE » card: boom grave", "boom_hp", "hit", -3, dict(anchor="arrive")),
  # arcade 1 (animation IA n°1-3)
@@ -171,16 +176,16 @@ C = [  # (t, label, file, role, gain_db, extra)
  (T("A06"), "into the arcade: whoosh", "vs1", "whoosh", -11, dict(anchor="peak")),
  (wt("A06", "500"), "500 € on the account: coin in the slot", "insert", "coin", 4, dict(anchor="arrive")),
  (wt("A07", "0"), "« 0,20 LOT » block grows", "swipe", "whoosh", -5, dict(anchor="peak", pitch=2)),
- (22.00, "a coin lands on the tower", "coins_small", "coin", -1, dict(anchor="arrive")),
+ (R("A07", 2.50), "a coin lands on the tower", "coins_small", "coin", -1, dict(anchor="arrive")),
  (wt("A08", "10"), "red STOP line: small click (TBZ tap)", "tap_tbz", "click", 0, {}),
  (T("A09"), "cut to the ×30 case", "wh26", "whoosh", -7, dict(anchor="peak")),
- (26.45, "coin drops into the slot", "coin1", "coin", -6, dict(anchor="arrive")),
- (29.03, "coins rejected out of the slot", "coin_fall", "coin", 1, dict(anchor="arrive")),
- (29.75, "coins spill on the floor", "floor", "coin", -5, dict(anchor="arrive", max_dur=1.4, fade_out=0.4)),
+ (R("A09", 0.42), "coin drops into the slot", "coin1", "coin", -6, dict(anchor="arrive")),
+ (R("A09", 3.00), "coins rejected out of the slot", "coin_fall", "coin", 1, dict(anchor="arrive")),
+ (R("A09", 3.72), "coins spill on the floor", "floor", "coin", -5, dict(anchor="arrive", max_dur=1.4, fade_out=0.4)),
  (wt("A09", "refus"), "REFUSÉ: the same error as the hook", "error", "error", -4, dict(anchor="arrive", same_source=True)),
  (wt("A09", "refus"), "REFUSÉ: steel impact (TBZ)", "steel_tbz", "hit", -8, dict(anchor="arrive", highpass=140, same_source=True)),
  (T("A10"), "cut to the ×400 case", "vs5", "whoosh", -6, dict(anchor="peak")),
- (32.50, "a coin drops in the green case", "collect", "coin", -8, dict(anchor="arrive")),
+ (R("A10", 1.23), "a coin drops in the green case", "collect", "coin", -8, dict(anchor="arrive")),
  (wt("A10", "50") + 0.45, "VALIDÉ: cash register", "register", "coin", 0, dict(anchor="arrive")),
  (T("A11"), "cut to the two screens", "swish03", "whoosh", -7, dict(anchor="peak")),
  (wt("A11", "mouvement"), "tic 1: même mouvement", "tick", "click", 0, {}),
@@ -193,21 +198,21 @@ C = [  # (t, label, file, role, gain_db, extra)
  (T("A13"), "line 13: whoosh grave + light goes down (TBZ)", "whoosh_tbz", "whoosh", -5, dict(anchor="peak", pitch=-5, lowpass=2600)),
  # arcade 4 (animation IA n°4)
  (T("A14"), "into the arcade: whoosh", "wind", "whoosh", -6, dict(anchor="peak")),
- (47.74, "green burst in the case", "flash", "camera", -12, dict(anchor="arrive")),
- (50.52, "the giant tower appears", "thunder", "hit", -7, dict(anchor="arrive", highpass=180)),
+ (R("A14", 0.27), "green burst in the case", "flash", "camera", -12, dict(anchor="arrive")),
+ (R("A14", 3.05), "the giant tower appears", "thunder", "hit", -7, dict(anchor="arrive", highpass=180)),
  (wt("A14", "250"), "MARGE 250 € lights up", "button", "click", -2, {}),
  (T("A15a"), "cut to the screens", "wh39", "whoosh", -7, dict(anchor="peak")),
  (wt("A15a", "0") + 0.06, "the red candle drops", "swing", "whoosh", -4, dict(anchor="peak", pitch=-4)),
- (59.62, "the coin tower collapses", "crown", "coin", 1, dict(anchor="arrive")),
- (59.66, "the coin tower collapses (layer)", "coins_drop", "coin", 8, dict(anchor="arrive")),
- (59.62, "collapse weight: metal", "metal", "hit", -10, dict(anchor="arrive", max_dur=1.6, fade_out=0.5)),
- (59.95, "alarm: the red beacon", "siren", "foley", -8, dict(anchor="arrive", max_dur=0.9, fade_out=0.3)),
+ (R("A15b", 1.42), "the coin tower collapses", "crown", "coin", 1, dict(anchor="arrive")),
+ (R("A15b", 1.46), "the coin tower collapses (layer)", "coins_drop", "coin", 8, dict(anchor="arrive")),
+ (R("A15b", 1.42), "collapse weight: metal", "metal", "hit", -10, dict(anchor="arrive", max_dur=1.6, fade_out=0.5)),
+ (R("A15b", 1.75), "alarm: the red beacon", "siren", "foley", -8, dict(anchor="arrive", max_dur=0.9, fade_out=0.3)),
  (T("A16"), "out of the arcade", "swish02", "whoosh", -8, dict(anchor="peak")),
  (T("A17"), "inset slides in", "swish", "whoosh", -7, dict(anchor="peak")),
- (T("A17") + 0.45, "leverage slider to ×100 (TBZ tap)", "tap_tbz", "click", 0, {}),
- (T("A17") + 1.30, "leverage slider back to ×5", "stick", "click", 0, {}),
- (T("A19"), "cut to the question", "air", "whoosh", -8, dict(anchor="peak")),
- (wt("A19", "dis") - 0.05, "CTA banner + 👇", "btn", "click", -3, {}),
+ (t_x100, "leverage slider to ×100 (TBZ tap)", "tap_tbz", "click", 0, {}),
+ (t_x5, "line 18: leverage slider back down to ×5 (doc: « Clic. »)", "stick", "click", 0, {}),
+ (T("A19a"), "cut to the question", "air", "whoosh", -8, dict(anchor="peak")),
+ (wt("A19c", "dis") - 0.05, "CTA banner + 👇", "btn", "click", -3, {}),
 ]
 cues = []
 for t, label, k, role, gdb, extra in C:
