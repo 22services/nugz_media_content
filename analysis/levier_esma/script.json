@@ -1,0 +1,441 @@
+{
+ "title": "SCRIPT REEL — LEVIER ESMA ×30 VS LEVIER ×400 (V2)",
+ "doc_title": "SCRIPT_REEL_LEVIER_ESMA_V2",
+ "target_duration": "65-75 s",
+ "sections": [
+  {
+   "title": "HOOK — 0:00 à 0:06",
+   "start": "0:00",
+   "end": "0:06"
+  },
+  {
+   "title": "PARTIE 1 — LE PROBLÈME — 0:06 à 0:17",
+   "start": "0:06",
+   "end": "0:17"
+  },
+  {
+   "title": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "start": "0:17",
+   "end": "0:42"
+  },
+  {
+   "title": "PARTIE 3 — LE DANGER DE SUREXPOSITION — 0:42 à 0:55",
+   "start": "0:42",
+   "end": "0:55"
+  },
+  {
+   "title": "CONCLUSION — PROTECTION OU LIBERTÉ ? — 0:55 à 1:10",
+   "start": "0:55",
+   "end": "1:10"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "text": "Et si je te disais qu'en Europe, tu peux préparer un trade avec seulement 10 € de risque…",
+   "section": "HOOK — 0:00 à 0:06",
+   "angle": "FACE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.84Y2vRgH9hrS4OS9SI1nsQ",
+   "plan": "FACE, plan serré épaules. Tu tiens un post-it « 500 € » (ton capital) à environ 25 cm de l'objectif.",
+   "jeu": "regard caméra dès la 1re image, pas de « salut ». Tu lèves le post-it sur « 10 € », sourcils légèrement levés.",
+   "voix": "posée, confidentielle. Appuie « seulement 10 € ». Les « … » = pas de pause : tu enchaînes avec la ligne 02.",
+   "montage": "pas d'image d'intro (la 1re image de la V1 est supprimée) : on ouvre direct sur ton visage. Zoom progressif lent sur les lignes 01-02 (100 % → 112 %). Sous-titres lisibles (voir DA)."
+  },
+  {
+   "n": 2,
+   "text": "… et ne même pas pouvoir l'ouvrir ?",
+   "section": "HOOK — 0:00 à 0:06",
+   "angle": "FACE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.M_ylC7OOCAs0-uXdwTFBlA",
+   "plan": "FACE, même prise.",
+   "jeu": "tu colles le post-it sur le bureau d'un coup sec sur « ouvrir ». Visage figé 1 s, regard caméra.",
+   "voix": "appuie « même pas ». Intonation de question. 1 s de silence après.",
+   "montage": "le zoom S'ARRÊTE NET sur « ouvrir » (punch-in à 120 %) + le son d'erreur « fonds insuffisants » d'une plateforme de trading (type MetaTrader : bruitage d'erreur générique ou réenregistré, pas d'extrait de marque), traité avec un effet résonnant / tunnel (réverbération longue). Texte à l'écran : « ❌ ORDRE REFUSÉ »."
+  },
+  {
+   "n": 3,
+   "text": "En Europe, les brokers CFD régulés limitent le levier des particuliers à ×30.",
+   "section": "PARTIE 1 — LE PROBLÈME — 0:06 à 0:17",
+   "angle": "DROITE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco._rXXIm6sOetwBJWAOSNy4A",
+   "plan": "DROITE, large (coin droit du bureau, écran visible).",
+   "jeu": "tu montres « 3 » puis « 0 » avec les doigts sur « ×30 ». Ton factuel.",
+   "voix": "claire. Appuie « ×30 ».",
+   "montage": "image 1 incrustée (capture de l'article ESMA / AMF) avec bords arrondis, sur le fond DA ; filtre « papier journal » léger si ça rend bien, sinon normal. Zoom lent sur le logo ESMA. Whoosh à l'apparition."
+  },
+  {
+   "n": 4,
+   "text": "Hors de ce cadre, certains brokers proposent ×400, voire plus.",
+   "section": "PARTIE 1 — LE PROBLÈME — 0:06 à 0:17",
+   "angle": "DROITE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.KND62mjplYIqyW9XJAB3LA",
+   "plan": "DROITE, même prise.",
+   "jeu": "main qui s'ouvre vers l'extérieur sur « hors de ce cadre », sourcil levé sur « voire plus ».",
+   "voix": "appuie « ×400 ».",
+   "montage": "image 2 (page d'un broker offshore) : logo et nom du broker FLOUTÉS ou supprimés (conformité). L'image ne rentre pas entière : panoramique de gauche à droite, du titre vers l'image. Bords arrondis."
+  },
+  {
+   "n": 5,
+   "text": "Et ça change une seule chose : la MARGE.",
+   "section": "PARTIE 1 — LE PROBLÈME — 0:06 à 0:17",
+   "angle": "DROITE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.jUP3PC9f0abmAZWPrF-XDw",
+   "plan": "DROITE, même prise.",
+   "jeu": "tu te tournes vers l'objectif sur « une seule chose », index levé. Silence 0,3 s avant « MARGE ».",
+   "voix": "appuie fort « MARGE ».",
+   "montage": "carton plein écran « MARGE » sur le fond DA (noir + points #F4C430), très gros, ENTIÈREMENT dans la zone sûre du 9:16, avec un bruit d'impact (boom grave)."
+  },
+  {
+   "n": 6,
+   "text": "Imagine : tu as 500 € sur ton compte.",
+   "section": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.nXlqjdtFKDu38ta5v8QLzA",
+   "plan": "DROITE, large (sous IA). L'animation IA n°1 couvre toute la partie 2 (lignes 06 à 11). Tu dis le texte face à l'écran ; ton image ne sera pas visible.",
+   "jeu": "même énergie que si on te voyait (ça s'entend dans la voix).",
+   "voix": "ton de conteur, posé. Appuie « 500 € ».",
+   "montage": "animation IA n°1 (un compte « 500 € » apparaît). Pas de sous-titres sur l'IA. Bruit de pièce."
+  },
+  {
+   "n": 7,
+   "text": "Tu veux ouvrir 0,20 lot sur l'euro-dollar. Une position d'environ 20 000 €.",
+   "section": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.7rXox1lUW1UQqpGKZHdVVQ",
+   "plan": "DROITE, même prise (sous IA).",
+   "jeu": "—",
+   "voix": "appuie « 20 000 € ».",
+   "montage": "animation IA n°1 suite (un bloc « 0,20 LOT ≈ 20 000 € » grossit à côté du compte). Whoosh."
+  },
+  {
+   "n": 8,
+   "text": "Ton stop est placé pour perdre 10 € maximum.",
+   "section": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.MDEbrJsuuTBMEzr2yPOf2g",
+   "plan": "DROITE, même prise (sous IA).",
+   "jeu": "—",
+   "voix": "appuie « 10 € maximum ».",
+   "montage": "animation IA n°1 suite (une ligne rouge « STOP −10 € » se pose sous le prix). Petit clic."
+  },
+  {
+   "n": 9,
+   "text": "À ×30, il te faut 667 € de marge. Tu ne les as pas : refusé.",
+   "section": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.PDyl-hf2LpxTu0ZxeG4r2Q",
+   "plan": "DROITE, même prise (sous IA).",
+   "jeu": "—",
+   "voix": "appuie « 667 € ». « refusé » sec, détaché.",
+   "montage": "animation IA n°2 (balance : « MARGE ×30 = 667 € » trop lourde pour le compte « 500 € », gros ❌ rouge). LE MÊME son d'erreur qu'au hook (rappel)."
+  },
+  {
+   "n": 10,
+   "text": "À ×400 : 50 € suffisent.",
+   "section": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.BNXgnbOwkFIb4ztbduZQwg",
+   "plan": "DROITE, même prise (sous IA).",
+   "jeu": "—",
+   "voix": "plus léger. Appuie « 50 € ».",
+   "montage": "animation IA n°2 suite (« MARGE ×400 = 50 € », petite brique qui passe, ✅ vert). Son de validation."
+  },
+  {
+   "n": 11,
+   "text": "Pourtant, c'est exactement la même position. Même mouvement du marché, même gain, même perte.",
+   "section": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.tQitSIZ2kYe7pm0HzDpmQQ",
+   "plan": "DROITE, même prise (sous IA).",
+   "jeu": "—",
+   "voix": "rythmée, trois temps : « même mouvement / même gain / même perte ».",
+   "montage": "animation IA n°3 (deux graphiques identiques côte à côte « ×30 » et « ×400 », le prix bouge pareil, le même « −10 € » s'affiche des deux côtés). Trois « tic »."
+  },
+  {
+   "n": 12,
+   "text": "À taille égale, le levier ne change pas ton résultat. Il change juste la marge.",
+   "section": "PARTIE 2 — L'EXEMPLE CONCRET — 0:17 à 0:42",
+   "angle": "FACE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.GqFTjoafAAgQDLTHqe75sQ",
+   "plan": "FACE, très serré (visage). C'est l'ACCENT de la vidéo (demande d'Elyfe).",
+   "jeu": "retour face caméra après l'IA. Regard droit dans l'objectif, mains à plat sur le bureau. Aucun geste parasite.",
+   "voix": "lente, chaque mot détaché. 0,3 s de silence avant « Il change ». Appuie « ton résultat » puis « la marge ».",
+   "montage": "punch-in à 115 % sur « Il change juste la marge ». Texte : « MÊME TAILLE = MÊME RÉSULTAT » puis « SEULE LA MARGE CHANGE » (« MARGE » en #F4C430). Bruit d'impact court."
+  },
+  {
+   "n": 13,
+   "text": "Mais cette liberté peut devenir dangereuse.",
+   "section": "PARTIE 3 — LE DANGER DE SUREXPOSITION — 0:42 à 0:55",
+   "angle": "GAUCHE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.Ce995zlaUcIHlKGibhxpKA",
+   "plan": "GAUCHE, serré (coin gauche du bureau).",
+   "jeu": "tu te penches légèrement vers l'objectif, visage plus sombre.",
+   "voix": "plus grave, plus lente. Appuie « dangereuse ».",
+   "montage": "whoosh grave, lumière qui baisse légèrement (vignettage)."
+  },
+  {
+   "n": 14,
+   "text": "À ×400, avec tes 500 €, tu peux ouvrir un lot entier : 100 000 € d'exposition, pour 250 € de marge.",
+   "section": "PARTIE 3 — LE DANGER DE SUREXPOSITION — 0:42 à 0:55",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.GRfGxFez-32-slb8EFFiPQ",
+   "plan": "DROITE, large (sous IA). L'animation IA n°4 couvre les lignes 14 et 15.",
+   "jeu": "—",
+   "voix": "de plus en plus rapide, comme quelqu'un qui s'emballe. Appuie « 100 000 € ».",
+   "montage": "animation IA n°4 (le bloc de position gonfle de « 0,20 LOT » à « 1 LOT = 100 000 € », la marge « 250 € » s'allume). Son de moteur qui monte."
+  },
+  {
+   "n": 15,
+   "text": "Le marché bouge de 0,25 % contre toi… et tu perds 250 €. La moitié de ton compte.",
+   "section": "PARTIE 3 — LE DANGER DE SUREXPOSITION — 0:42 à 0:55",
+   "angle": "DROITE",
+   "under_ai": true,
+   "no_subtitles": true,
+   "cut_first": false,
+   "comment_id": "doco.EvWhDKZP4m5X_v2EvS33dg",
+   "plan": "DROITE, même prise (sous IA).",
+   "jeu": "—",
+   "voix": "0,5 s de pause au niveau des « … ». « La moitié de ton compte » lent et grave.",
+   "montage": "animation IA n°4 suite (petite bougie rouge « −0,25 % », le compte passe de 500 € à 250 €, coupé en deux). Chute + alarme."
+  },
+  {
+   "n": 16,
+   "text": "C'est exactement pour éviter ça que l'Europe limite le levier.",
+   "section": "CONCLUSION — PROTECTION OU LIBERTÉ ? — 0:55 à 1:10",
+   "angle": "GAUCHE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.suHj0dcm5PuxIfivWonofw",
+   "plan": "GAUCHE, serré (coin gauche du bureau).",
+   "jeu": "hochement de tête lent, ton compréhensif.",
+   "voix": "posée. Appuie « éviter ça ».",
+   "montage": ""
+  },
+  {
+   "n": 17,
+   "text": "Mais ça freine aussi ceux qui maîtrisent leur risque.",
+   "section": "CONCLUSION — PROTECTION OU LIBERTÉ ? — 0:55 à 1:10",
+   "angle": "DROITE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.aoC1L682L3YQpGL7ovyQNg",
+   "plan": "DROITE, large (coin droit du bureau).",
+   "jeu": "main qui « freine » (paume vers le bas qui descend) sur « freine ».",
+   "voix": "appuie « maîtrisent ».",
+   "montage": "animation IA n°5, courte, en incrustation à bords arrondis (curseur de levier « ×1 → ×100 » qu'on règle soi-même, style contrats perpétuels crypto, SANS marque). Petit clic de curseur."
+  },
+  {
+   "n": 18,
+   "text": "Parce qu'avoir un gros levier, ça ne t'oblige pas à l'utiliser à fond.",
+   "section": "CONCLUSION — PROTECTION OU LIBERTÉ ? — 0:55 à 1:10",
+   "angle": "DROITE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": true,
+   "comment_id": "doco.qRfc2I6LgzNpVO6QJ8RWUQ",
+   "plan": "DROITE, même prise.",
+   "jeu": "tu fais le geste de baisser le curseur du levier à la main, sourire en coin.",
+   "voix": "complice.",
+   "montage": "animation IA n°5 suite (le curseur redescend à « ×5 »). Clic."
+  },
+  {
+   "n": 19,
+   "text": "Alors, selon toi : l'Europe doit laisser plus de liberté aux particuliers, ou ces limites sont nécessaires ? Dis-le en commentaire.",
+   "section": "CONCLUSION — PROTECTION OU LIBERTÉ ? — 0:55 à 1:10",
+   "angle": "FACE",
+   "under_ai": false,
+   "no_subtitles": false,
+   "cut_first": false,
+   "comment_id": "doco.bONkI5POnRKuq-CydxebyQ",
+   "plan": "FACE, même prise.",
+   "jeu": "visage ouvert, sourcils levés. Sur « en commentaire », tu pointes du doigt vers le bas. Tu gardes le regard caméra 1 s en silence.",
+   "voix": "vraie question, intonation qui monte. Pas de « abonne-toi ».",
+   "montage": "fin sèche, pour que le reel boucle sur « tu peux préparer un trade avec seulement 10 € de risque ». Texte à l'écran (pas à l'oral) : « Envoie ça au pote qui trade avec ×400 👇 »."
+  }
+ ],
+ "shooting_blocks": [
+  {
+   "block": "1",
+   "angle": "FACE",
+   "file": "FACE.mp4",
+   "lines": [
+    1,
+    2,
+    12,
+    19
+   ],
+   "notes": "4 ligne(s). Commence par 01, 02 puis 19 pour que le post-it « 500 € » soit à la même place (la boucle), puis 12. Les lignes 01-02 se jouent d'un trait (annonce « ligne un-deux »)."
+  },
+  {
+   "block": "2",
+   "angle": "GAUCHE",
+   "file": "GAUCHE.mp4",
+   "lines": [
+    13,
+    16
+   ],
+   "notes": "2 ligne(s)."
+  },
+  {
+   "block": "3",
+   "angle": "DROITE",
+   "file": "DROITE.mp4",
+   "lines": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    17,
+    18
+   ],
+   "notes": "13 ligne(s)."
+  }
+ ],
+ "ai_prompt_base": "Vertical 9:16, pure black background with a subtle grid of glowing golden dots (\\#F4C430), clean flat 2.5D motion-design style, high contrast, sharp and readable, no blur, no extra text except the one specified, smooth camera push-in, 4 seconds.",
+ "ai_prompts": [
+  {
+   "anim": "1 — Le compte et la position (0:17)",
+   "prompt": "A trading account card showing \"500 €\" appears on the left; next to it a block labeled \"0.20 LOT ≈ 20,000 €\" grows; a red horizontal line labeled \"STOP −10 €\" settles under the price."
+  },
+  {
+   "anim": "2 — La balance de marge (0:27)",
+   "prompt": "A balance scale: on one side a heavy weight \"MARGIN ×30 = 667 €\" that the \"500 €\" account cannot lift, big red cross; then a small brick \"MARGIN ×400 = 50 €\" that passes, green check."
+  },
+  {
+   "anim": "3 — Même résultat (0:33)",
+   "prompt": "Two identical price charts side by side labeled \"×30\" and \"×400\"; the price moves exactly the same way on both and the same \"−10 €\" appears on both sides."
+  },
+  {
+   "anim": "4 — La surexposition (0:45)",
+   "prompt": "The position block inflates from \"0.20 LOT\" to \"1 LOT = 100,000 €\", a small red candle \"−0.25%\" appears, and the account card \"500 €\" splits in half to \"250 €\"."
+  },
+  {
+   "anim": "5 — Le curseur de levier (0:59)",
+   "prompt": "A clean generic leverage slider from \"×1\" to \"×100\" with no brand logo, a finger drags it up to the max, then slowly back down to \"×5\"."
+  }
+ ],
+ "montage_recap": [
+  {
+   "time": "0:00-0:06",
+   "image": "FACE + post-it (pas d'image d'intro)",
+   "text": "❌ ORDRE REFUSÉ",
+   "sound": "Zoom progressif → arrêt net + son d'erreur résonnant / tunnel"
+  },
+  {
+   "time": "0:06-0:14",
+   "image": "DROITE + image 1 (ESMA) puis image 2 (panoramique)",
+   "text": "Sous-titres",
+   "sound": "Whoosh"
+  },
+  {
+   "time": "0:14-0:17",
+   "image": "Carton DA plein écran",
+   "text": "MARGE",
+   "sound": "Boom grave"
+  },
+  {
+   "time": "0:17-0:37",
+   "image": "IA n°1, n°2, n°3 (DROITE)",
+   "text": "(aucun sous-titre sur l'IA)",
+   "sound": "Pièce, clic, son d'erreur (rappel), validation, tics"
+  },
+  {
+   "time": "0:37-0:42",
+   "image": "FACE très serré (l'accent)",
+   "text": "MÊME TAILLE = MÊME RÉSULTAT · SEULE LA MARGE CHANGE",
+   "sound": "Impact court"
+  },
+  {
+   "time": "0:42-0:55",
+   "image": "GAUCHE → IA n°4 (DROITE)",
+   "text": "Sous-titres puis rien sur l'IA",
+   "sound": "Whoosh grave, moteur, chute + alarme"
+  },
+  {
+   "time": "0:55-1:05",
+   "image": "GAUCHE → DROITE + IA n°5 incrustée",
+   "text": "Sous-titres",
+   "sound": "Clic de curseur"
+  },
+  {
+   "time": "1:05-1:12",
+   "image": "FACE + post-it (boucle)",
+   "text": "Envoie ça au pote qui…",
+   "sound": "Fin sèche"
+  }
+ ],
+ "hooks": [
+  {
+   "id": "A",
+   "name": "Le trade refusé",
+   "text": "Et si je te disais qu'en Europe, tu peux préparer un trade avec seulement 10 € de risque… et ne même pas pouvoir l'ouvrir ?"
+  },
+  {
+   "id": "B",
+   "name": "Le chiffre",
+   "text": "Même position, même risque. Mais en Europe il te faut 667 € de marge… et ailleurs, 50 €."
+  },
+  {
+   "id": "C",
+   "name": "Le débat",
+   "text": "×30 ou ×400 : l'Europe te protège… ou te bride ?"
+  }
+ ],
+ "general_notes": [
+  "COMMENT LIRE CE SCRIPT\nChaque ligne surlignée = 1 plan = 1 commentaire en marge. Le numéro (01, 02…) est celui que tu annonces au clap vocal.\nChaque commentaire suit le même ordre :\n🎬 PLAN = angle de caméra + cadrage\n🎭 JEU = regard, visage, gestes, posture\n🗣️ VOIX = ton, débit, pauses, mot à appuyer\n✂️ MONTAGE = ce que le monteur ajoute (zoom, son, texte, IA). Tu n'as rien à jouer pour ces points.\nPour l'ouvrir dans Google Docs : glisse le fichier dans Drive → « Ouvrir avec Google Docs ». Les commentaires apparaissent dans la marge.",
+  "POURQUOI DANS LE DÉSORDRE\nTu ne bouges la caméra que 2 fois en tout. Tu tournes toutes les lignes FACE, puis toutes les lignes GAUCHE, puis toutes les lignes DROITE. Le monteur (Claude) remet ensuite les lignes dans l'ordre grâce au clap vocal que tu annonces avant chaque ligne.",
+  "SET-UP AVANT DE TOURNER (checklist)\n• Accessoire : Un post-it « 500 € » (ton capital). Le même au début et à la fin : c'est lui qui fait la boucle.\n• Accessoire : Écran derrière toi : un graphique EUR/USD, visible et un peu flou sur les 3 angles.\n• Accessoire : Pour le monteur : image 1 = capture de l'article ESMA/AMF sur la limite ×30 ; image 2 = page d'un broker offshore qui affiche ×400 (logo et nom à supprimer).\n• Lumière : lampe jaune sur ton visage côté gauche, rien sur le mur du fond. Mêmes réglages pour toute la session (sinon les plans ne raccordent pas).\n• FACE = objectif à hauteur des yeux, cadré poitrine (tête en haut du tiers supérieur). GAUCHE = 3/4 gauche, plus serré (épaules). DROITE = 3/4 droit, plus large (on voit le bureau et l'écran).\n• Micro : même position pour toutes les prises, même distance de la bouche.\n• Tenue : t-shirt uni foncé, sans logo, identique d'un épisode à l'autre."
+ ],
+ "unanchored_comment_ids": []
+}

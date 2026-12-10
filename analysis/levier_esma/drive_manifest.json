@@ -1,0 +1,20 @@
+{
+  "reel": "SCRIPT_REEL_LEVIER_ESMA",
+  "folder_id": "1LNioel4ucBCRQFA3A9lPWa4jiltISsk9",
+  "parent_folder": {"name": "VIDEOS_BRUT", "id": "1EmpUyRgp32esGPONu8zlLd6u1v2v8YWw"},
+  "script_doc": "15sCPtHVHK5x54fpNv4I5gPvPaTjEbv1qRa4GfppFQ10",
+  "rushes": {
+    "PLAN_FACE.MOV":   {"id": "14nFcSXj98L5nH7PSmYGZqvNsIVgKoPwW", "bytes": 597067137, "angle": "FACE"},
+    "PLAN_GAUCHE.MOV": {"id": "1eyczFep-7C1kgOHP9xa8h26UaqZ0S4W1", "bytes": 228711836, "angle": "GAUCHE"},
+    "PLAN_DROITE.MOV": {"id": "1wi1mRhCbY_YAGjuRjBwpWF7eugyqyhiZ", "bytes": 1759617665, "angle": "DROITE"}
+  },
+  "user_sfx (VIDEOS_BRUT, added 2026-12-10)": {
+    "TBZ - Camera 07 - Flash Pop.mp3":  "1Et6ja22Yw5xFGtUSClbnTTHaRTykFOAQ",
+    "TBZ - FX 04 - Cursor Tap.mp3":     "18cX8E9hWjEPtL4Zjz7flfbTQu3xB3ICO",
+    "TBZ - Impact 14 - Steel Edge.mp3": "1r_12reB_9wh4d-N8RxlZYKV00sLctB-C",
+    "TBZ - Riser 04 - Steel Ascent.wav":"1FmWJQQ-OdvOGKhg7vdNG1-B8y-ktT6bf",
+    "TBZ - Whoosh 16 - Brief Sweep.wav":"17Ft1k7zpNl5MDlhxXZg6zZ7oB-yZyayT"
+  },
+  "animation_style": "Arcade (user choice 2026-12-10)",
+  "missing": ["image 1 (ESMA/AMF article capture)", "image 2 (offshore broker page x400)"]
+}
