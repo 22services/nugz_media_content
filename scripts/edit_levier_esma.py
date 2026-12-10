@@ -66,7 +66,7 @@ ITEMS = [
  dict(seg="A12b", scene="card_change"),
  dict(seg="A13", scene="cam", cam="GAUCHE_S", darken=True, cap="Mais | cette | liberté | peut | devenir | *dangereuse.*"),
  dict(seg="A14", scene="arc4"), dict(seg="A15a", scene="arc4"),
- dict(gap=0.15, src="DROITE", scene="arc4"), dict(seg="A15b", scene="arc4"),
+ dict(seg="A15b", scene="arc4"),   # v2: same take, contiguous: the actor's own 0.33 s pause, no inserted gap
  dict(seg="A16", scene="cam", cam="GAUCHE_S", cap="C'est exactement | pour ça | que l'Europe | *limite* | l'effet de levier."),
  # v2: line 18 restored (same take): the inset slider goes up to ×100 on line 17 and back down to ×5 on « à fond »
  dict(seg="A17", scene="cam", cam="DROITE_M", inset=True,
@@ -354,8 +354,8 @@ def build_arc4():
     i14 = item("A14"); t_ent = wt("A14", "entier") + 0.35; n1 = round((t_ent - i14["t0"]) * FPS)
     C["A14a"] = (Clip(clip_path("s4"), 3.4, 1.0, n1 + 2), n1)
     n2 = i14["n"] - n1; C["A14b"] = Clip(clip_path("s6"), 0.0, min(1.0, 4.0 / (n2 / FPS)), n2 + 2)
-    i15a = item("A15a"); gap = next(i for i in ITEMS if i.get("gap") == 0.15)
-    C["A15a"] = Clip(clip_path("s5"), 2.4, 1.0, i15a["n"] + gap["n"] + 2)
+    i15a = item("A15a")
+    C["A15a"] = Clip(clip_path("s5"), 2.4, 1.0, i15a["n"] + 2)
     i15b = item("A15b"); C["A15b"] = Clip(clip_path("s6"), 4.0, min(1.0, 4.0 / i15b["dur"]), i15b["n"] + 2)
     return C
 def scene_arc4(it, k, C):

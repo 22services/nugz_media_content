@@ -10,8 +10,8 @@
    2
   ],
   "a_ref": 86.35,
-  "b_ref": 92.45,
-  "note_v2": "v2: offset of « l'ouvrir » 91.78; 0.67 s hold for the REFUSÉ banner + zoom-through (v1 held 1.2 s on the face)"
+  "b_ref": 92.2,
+  "note_v2": "v2: « l'ouvrir » ends 91.78; 0.42 s after it (banner) + the zoom-through (v1 held 1.2 s on the face)"
  },
  {
   "id": "A03",
@@ -22,7 +22,7 @@
    3
   ],
   "a_ref": 138.0,
-  "b_ref": 141.83,
+  "b_ref": 141.85,
   "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
  },
  {
@@ -60,7 +60,7 @@
   "cut_start": "tight",
   "a_ref": 150.43,
   "b_ref": 150.7,
-  "tail": 0.4,
+  "tail": 0.3,
   "note_v2": "v2: « marge » 150.43-150.70 (envelope), card held 0.4 s after the word"
  },
  {
@@ -118,7 +118,7 @@
    10
   ],
   "a_ref": 274.81,
-  "b_ref": 277.15
+  "b_ref": 277.25
  },
  {
   "id": "A11",
@@ -178,7 +178,7 @@
    14
   ],
   "a_ref": 379.39,
-  "b_ref": 385.97,
+  "b_ref": 385.95,
   "note_v2": "v2: « de marge » ends 385.75; v1 cut at 386.97 left 1.2 s of silence before line 15 (user: 'blank of 1 sec')"
  },
  {
@@ -203,8 +203,8 @@
   ],
   "cut_start": "tight",
   "a_ref": 357.79,
-  "b_ref": 361.82,
-  "note_v2": "v2: cut on the measured speech envelope (120 Hz-6 kHz, 10 ms): head ~0.1 s before the onset, tail ~0.2 s after the offset"
+  "b_ref": 361.07,
+  "note_v2": "v2: « compte. » ends 360.85 on the envelope (Whisper: 361.31); cut 0.22 s after"
  },
  {
   "id": "A16",
@@ -215,7 +215,7 @@
    16
   ],
   "a_ref": 71.25,
-  "b_ref": 73.58
+  "b_ref": 73.65
  },
  {
   "id": "A17",
