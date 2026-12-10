@@ -1,0 +1,23 @@
+level: 31 cue(s) brought to the perceived level of their role (equal peak is not equal loudness; largest +6.0 dB at 17.60s; --no-level-roles keeps the peaks equal)
+base audio rebuilt from 2 file(s): voice.wav, music.wav (+0.0 dB to match the original)
+voice-safe keyed by the speech stem: voice.wav (not by the whole base: music under a phrase ducks nothing)
+SFX under speech (normal): 3.2 dB off the SFX energy on average over the whole film (mean power, not gated)
+cues: 49 (49 library, 0 uisfx), 43 distinct files
+WARN cue 0: fit_dur 6.6s needs a stretch of x0.50, limited to 0.5..2 (pick a closer length)
+WARN ov_mab_clock_tick_1_20080713_wav_934a047b.mp3 is used 3 times: vary the sound
+video: result/mix.mp4
+sfx track: result/mix_sfx_track.wav (before the master gain; for analysis and for stacking under your own mix)
+sfx track at the level it has in the video (-1.7 dB, limiter): result/mix_sfx_track_in_mix_level.wav
+loudness: sfx -23.8 LUFS, final -14.0 LUFS, true peak -2.2 dBTP
+report: result/mix_cue_report.md
+resolved cues: result/mix_resolved_cues.json   (use this one with verify.py, review.py and critique.py)
+Masking model (critical bands, 192 ms energy window): 49 sounds
+  clear (10 dB and more over the masked threshold) 38, ok (3..10) 5, marginal (0..3) 2, masked (under it) 4
+  the least audible (the bed, layers and the texture layer left out):
+     0.98s slow zoom: tension builds (s riser      -8.7 dB   at 9500-12000 Hz, under: quiet
+     61.83s leverage slider to ×100 (TBZ click      -5.2 dB   at 7700-9500 Hz, under: original
+     5.23s riser lands on « ouvrir » (T riser      -1.8 dB   at 4400-5300 Hz, under: cues
+     20.59s « 0,20 LOT » block grows     whoosh     -0.6 dB   at 510-630 Hz, under: original
+     17.60s into the arcade: whoosh      whoosh     +0.5 dB   at 0-100 Hz, under: cues
+  A textbook model of tones and noise on transients: it orders the places, it does not hear. Check the first ones by ear (listen_page.py).
+masking model: result/mix_masking.json

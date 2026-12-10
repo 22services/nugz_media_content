@@ -1,0 +1,1288 @@
+{
+ "summary": {
+  "n": 49,
+  "classes": {
+   "clear": 38,
+   "ok": 5,
+   "marginal": 2,
+   "masked": 4
+  },
+  "n_layers": 0,
+  "n_texture": 0,
+  "n_backdrop": 0,
+  "bed_cost_mean_db": 0.0,
+  "bed_cost_max_db": 0.0,
+  "freed_without_bed": [],
+  "worst": [
+   {
+    "t": 0.977,
+    "label": "slow zoom: tension builds (stretched x2)",
+    "role": "riser",
+    "margin_db": -8.7,
+    "masked_by": "quiet",
+    "band_hz": [
+     9500,
+     12000
+    ]
+   },
+   {
+    "t": 61.825,
+    "label": "leverage slider to ×100 (TBZ tap)",
+    "role": "click",
+    "margin_db": -5.2,
+    "masked_by": "original",
+    "band_hz": [
+     7700,
+     9500
+    ]
+   },
+   {
+    "t": 5.227,
+    "label": "riser lands on « ouvrir » (TBZ)",
+    "role": "riser",
+    "margin_db": -1.8,
+    "masked_by": "cues",
+    "band_hz": [
+     4400,
+     5300
+    ]
+   },
+   {
+    "t": 20.593,
+    "label": "« 0,20 LOT » block grows",
+    "role": "whoosh",
+    "margin_db": -0.6,
+    "masked_by": "original",
+    "band_hz": [
+     510,
+     630
+    ]
+   },
+   {
+    "t": 17.6,
+    "label": "into the arcade: whoosh",
+    "role": "whoosh",
+    "margin_db": 0.5,
+    "masked_by": "cues",
+    "band_hz": [
+     0,
+     100
+    ]
+   },
+   {
+    "t": 51.333,
+    "label": "MARGE 250 € lights up",
+    "role": "click",
+    "margin_db": 2.5,
+    "masked_by": "original",
+    "band_hz": [
+     9500,
+     12000
+    ]
+   },
+   {
+    "t": 18.74,
+    "label": "500 € on the account: coin in the slot",
+    "role": "coin",
+    "margin_db": 5.2,
+    "masked_by": "original",
+    "band_hz": [
+     2320,
+     2700
+    ]
+   },
+   {
+    "t": 38.677,
+    "label": "tic 2: même gain",
+    "role": "click",
+    "margin_db": 6.5,
+    "masked_by": "original",
+    "band_hz": [
+     4400,
+     5300
+    ]
+   }
+  ]
+ },
+ "cues": [
+  {
+   "id": "sfx-000",
+   "label": "slow zoom: tension builds (stretched x2)",
+   "role": "riser",
+   "t": 0.977,
+   "start": 0.627,
+   "layer": false,
+   "texture": false,
+   "margin_db": -8.7,
+   "share": 0.0,
+   "margin_wo_bed_db": -8.7,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    9500,
+    12000
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.02,
+    "original": 0.32,
+    "quiet": 0.66
+   },
+   "class": "masked"
+  },
+  {
+   "id": "sfx-001",
+   "label": "riser lands on « ouvrir » (TBZ)",
+   "role": "riser",
+   "t": 5.227,
+   "start": 3.537,
+   "layer": false,
+   "texture": false,
+   "margin_db": -1.8,
+   "share": 0.0,
+   "margin_wo_bed_db": -1.8,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    4400,
+    5300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.93,
+    "original": 0.07,
+    "quiet": 0.0
+   },
+   "class": "masked"
+  },
+  {
+   "id": "sfx-002",
+   "label": "punch-in 120 % (TBZ flash pop)",
+   "role": "camera",
+   "t": 5.227,
+   "start": 5.017,
+   "layer": false,
+   "texture": false,
+   "margin_db": 7.1,
+   "share": 0.03,
+   "margin_wo_bed_db": 7.1,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    3150,
+    3700
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.85,
+    "original": 0.14,
+    "quiet": 0.0
+   },
+   "class": "ok"
+  },
+  {
+   "id": "sfx-003",
+   "label": "ORDRE REFUSÉ: platform error, tunnel",
+   "role": "error",
+   "t": 5.347,
+   "start": 5.277,
+   "layer": false,
+   "texture": false,
+   "margin_db": 38.2,
+   "share": 0.99,
+   "margin_wo_bed_db": 38.2,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    920,
+    1080
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.77,
+    "original": 0.0,
+    "quiet": 0.23
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-004",
+   "label": "ORDRE REFUSÉ: steel impact (TBZ)",
+   "role": "hit",
+   "t": 5.347,
+   "start": 5.057,
+   "layer": false,
+   "texture": false,
+   "margin_db": 26.2,
+   "share": 0.93,
+   "margin_wo_bed_db": 26.2,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    5300,
+    6400
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.88,
+    "original": 0.1,
+    "quiet": 0.02
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-005",
+   "label": "cut to image 1 + beat drop (TBZ whoosh)",
+   "role": "whoosh",
+   "t": 5.867,
+   "start": 5.317,
+   "layer": false,
+   "texture": false,
+   "margin_db": 13.5,
+   "share": 0.96,
+   "margin_wo_bed_db": 13.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    0,
+    100
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.23,
+    "original": 0.07,
+    "quiet": 0.69
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-006",
+   "label": "image 2 slides in",
+   "role": "whoosh",
+   "t": 9.733,
+   "start": 9.663,
+   "layer": false,
+   "texture": false,
+   "margin_db": 24.1,
+   "share": 1.0,
+   "margin_wo_bed_db": 24.1,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    2700,
+    3150
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.8,
+    "quiet": 0.2
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-007",
+   "label": "image -> face",
+   "role": "whoosh",
+   "t": 12.767,
+   "start": 12.557,
+   "layer": false,
+   "texture": false,
+   "margin_db": 30.5,
+   "share": 1.0,
+   "margin_wo_bed_db": 30.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    300,
+    400
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.88,
+    "quiet": 0.12
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-008",
+   "label": "into « MARGE »: reverse swell",
+   "role": "whoosh",
+   "t": 17.013,
+   "start": 16.815,
+   "layer": false,
+   "texture": false,
+   "margin_db": 22.5,
+   "share": 0.45,
+   "margin_wo_bed_db": 22.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    6400,
+    7700
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.02,
+    "original": 0.9,
+    "quiet": 0.08
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-009",
+   "label": "« MARGE » card: boom grave",
+   "role": "hit",
+   "t": 17.033,
+   "start": 17.023,
+   "layer": false,
+   "texture": false,
+   "margin_db": 42.7,
+   "share": 1.0,
+   "margin_wo_bed_db": 42.7,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    200,
+    300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.3,
+    "original": 0.48,
+    "quiet": 0.22
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-010",
+   "label": "into the arcade: DA flash",
+   "role": "camera",
+   "t": 17.6,
+   "start": 17.29,
+   "layer": false,
+   "texture": false,
+   "margin_db": 18.8,
+   "share": 0.82,
+   "margin_wo_bed_db": 18.8,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.47,
+    "original": 0.12,
+    "quiet": 0.42
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-011",
+   "label": "into the arcade: whoosh",
+   "role": "whoosh",
+   "t": 17.6,
+   "start": 17.09,
+   "layer": false,
+   "texture": false,
+   "margin_db": 0.5,
+   "share": 0.34,
+   "margin_wo_bed_db": 0.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    0,
+    100
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.56,
+    "original": 0.21,
+    "quiet": 0.24
+   },
+   "class": "marginal"
+  },
+  {
+   "id": "sfx-012",
+   "label": "500 € on the account: coin in the slot",
+   "role": "coin",
+   "t": 18.74,
+   "start": 18.73,
+   "layer": false,
+   "texture": false,
+   "margin_db": 5.2,
+   "share": 0.07,
+   "margin_wo_bed_db": 5.2,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    2320,
+    2700
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 1.0,
+    "quiet": 0.0
+   },
+   "class": "ok"
+  },
+  {
+   "id": "sfx-013",
+   "label": "« 0,20 LOT » block grows",
+   "role": "whoosh",
+   "t": 20.593,
+   "start": 20.523,
+   "layer": false,
+   "texture": false,
+   "margin_db": -0.6,
+   "share": 0.0,
+   "margin_wo_bed_db": -0.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    510,
+    630
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 1.0,
+    "quiet": 0.0
+   },
+   "class": "masked"
+  },
+  {
+   "id": "sfx-014",
+   "label": "a coin lands on the tower",
+   "role": "coin",
+   "t": 22.333,
+   "start": 22.323,
+   "layer": false,
+   "texture": false,
+   "margin_db": 35.4,
+   "share": 1.0,
+   "margin_wo_bed_db": 35.4,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    9500,
+    12000
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.21,
+    "quiet": 0.79
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-015",
+   "label": "red STOP line: small click (TBZ tap)",
+   "role": "click",
+   "t": 25.353,
+   "start": 25.279,
+   "layer": false,
+   "texture": false,
+   "margin_db": 21.0,
+   "share": 0.82,
+   "margin_wo_bed_db": 21.0,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.78,
+    "quiet": 0.22
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-016",
+   "label": "cut to the ×30 case",
+   "role": "whoosh",
+   "t": 26.367,
+   "start": 25.957,
+   "layer": false,
+   "texture": false,
+   "margin_db": 37.6,
+   "share": 1.0,
+   "margin_wo_bed_db": 37.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    4400,
+    5300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.57,
+    "quiet": 0.43
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-017",
+   "label": "coin drops into the slot",
+   "role": "coin",
+   "t": 26.787,
+   "start": 26.777,
+   "layer": false,
+   "texture": false,
+   "margin_db": 22.1,
+   "share": 0.99,
+   "margin_wo_bed_db": 22.1,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.9,
+    "quiet": 0.1
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-018",
+   "label": "coins rejected out of the slot",
+   "role": "coin",
+   "t": 29.367,
+   "start": 29.077,
+   "layer": false,
+   "texture": false,
+   "margin_db": 41.5,
+   "share": 1.0,
+   "margin_wo_bed_db": 41.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.44,
+    "quiet": 0.56
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-019",
+   "label": "coins spill on the floor",
+   "role": "coin",
+   "t": 30.087,
+   "start": 29.697,
+   "layer": false,
+   "texture": false,
+   "margin_db": 14.2,
+   "share": 0.87,
+   "margin_wo_bed_db": 14.2,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    9500,
+    12000
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.3,
+    "original": 0.36,
+    "quiet": 0.34
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-020",
+   "label": "REFUSÉ: the same error as the hook",
+   "role": "error",
+   "t": 31.113,
+   "start": 31.043,
+   "layer": false,
+   "texture": false,
+   "margin_db": 23.5,
+   "share": 0.86,
+   "margin_wo_bed_db": 23.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    1080,
+    1270
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.21,
+    "original": 0.78,
+    "quiet": 0.01
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-021",
+   "label": "REFUSÉ: steel impact (TBZ)",
+   "role": "hit",
+   "t": 31.113,
+   "start": 30.823,
+   "layer": false,
+   "texture": false,
+   "margin_db": 24.8,
+   "share": 0.86,
+   "margin_wo_bed_db": 24.8,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.26,
+    "original": 0.53,
+    "quiet": 0.21
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-022",
+   "label": "cut to the ×400 case",
+   "role": "whoosh",
+   "t": 31.7,
+   "start": 31.15,
+   "layer": false,
+   "texture": false,
+   "margin_db": 19.7,
+   "share": 1.0,
+   "margin_wo_bed_db": 19.7,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    5300,
+    6400
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.86,
+    "original": 0.07,
+    "quiet": 0.07
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-023",
+   "label": "a coin drops in the green case",
+   "role": "coin",
+   "t": 32.93,
+   "start": 32.92,
+   "layer": false,
+   "texture": false,
+   "margin_db": 28.6,
+   "share": 0.84,
+   "margin_wo_bed_db": 28.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.91,
+    "quiet": 0.09
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-024",
+   "label": "VALIDÉ: cash register",
+   "role": "coin",
+   "t": 33.5,
+   "start": 33.37,
+   "layer": false,
+   "texture": false,
+   "margin_db": 15.7,
+   "share": 0.52,
+   "margin_wo_bed_db": 15.7,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.6,
+    "quiet": 0.4
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-025",
+   "label": "cut to the two screens",
+   "role": "whoosh",
+   "t": 34.167,
+   "start": 34.097,
+   "layer": false,
+   "texture": false,
+   "margin_db": 29.3,
+   "share": 0.93,
+   "margin_wo_bed_db": 29.3,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    4400,
+    5300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.01,
+    "original": 0.64,
+    "quiet": 0.35
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-026",
+   "label": "tic 1: même mouvement",
+   "role": "click",
+   "t": 37.317,
+   "start": 37.197,
+   "layer": false,
+   "texture": false,
+   "margin_db": 11.6,
+   "share": 0.27,
+   "margin_wo_bed_db": 11.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    3700,
+    4400
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 1.0,
+    "quiet": 0.0
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-027",
+   "label": "tic 2: même gain",
+   "role": "click",
+   "t": 38.677,
+   "start": 38.557,
+   "layer": false,
+   "texture": false,
+   "margin_db": 6.5,
+   "share": 0.27,
+   "margin_wo_bed_db": 6.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    4400,
+    5300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.99,
+    "quiet": 0.01
+   },
+   "class": "ok"
+  },
+  {
+   "id": "sfx-028",
+   "label": "tic 3: même perte",
+   "role": "click",
+   "t": 39.517,
+   "start": 39.397,
+   "layer": false,
+   "texture": false,
+   "margin_db": 6.6,
+   "share": 0.27,
+   "margin_wo_bed_db": 6.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    3150,
+    3700
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 1.0,
+    "quiet": 0.0
+   },
+   "class": "ok"
+  },
+  {
+   "id": "sfx-029",
+   "label": "out of the arcade",
+   "role": "whoosh",
+   "t": 40.033,
+   "start": 39.923,
+   "layer": false,
+   "texture": false,
+   "margin_db": 26.5,
+   "share": 0.99,
+   "margin_wo_bed_db": 26.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    200,
+    300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.85,
+    "quiet": 0.15
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-030",
+   "label": "into « SEULE LA MARGE CHANGE »: swell",
+   "role": "whoosh",
+   "t": 42.713,
+   "start": 42.363,
+   "layer": false,
+   "texture": false,
+   "margin_db": 41.1,
+   "share": 0.99,
+   "margin_wo_bed_db": 41.1,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    2000,
+    2320
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.23,
+    "original": 0.49,
+    "quiet": 0.27
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-031",
+   "label": "card slam: short impact",
+   "role": "hit",
+   "t": 42.733,
+   "start": 42.683,
+   "layer": false,
+   "texture": false,
+   "margin_db": 18.9,
+   "share": 0.81,
+   "margin_wo_bed_db": 18.9,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.91,
+    "original": 0.07,
+    "quiet": 0.01
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-032",
+   "label": "line 13: whoosh grave + light goes down (TBZ)",
+   "role": "whoosh",
+   "t": 44.167,
+   "start": 43.617,
+   "layer": false,
+   "texture": false,
+   "margin_db": 13.9,
+   "share": 0.99,
+   "margin_wo_bed_db": 13.9,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    100,
+    200
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.58,
+    "quiet": 0.42
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-033",
+   "label": "into the arcade: whoosh",
+   "role": "whoosh",
+   "t": 46.033,
+   "start": 45.963,
+   "layer": false,
+   "texture": false,
+   "margin_db": 31.8,
+   "share": 0.95,
+   "margin_wo_bed_db": 31.8,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    5300,
+    6400
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.29,
+    "quiet": 0.71
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-034",
+   "label": "green burst in the case",
+   "role": "camera",
+   "t": 46.303,
+   "start": 46.233,
+   "layer": false,
+   "texture": false,
+   "margin_db": 7.8,
+   "share": 0.2,
+   "margin_wo_bed_db": 7.8,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    9500,
+    12000
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.47,
+    "quiet": 0.53
+   },
+   "class": "ok"
+  },
+  {
+   "id": "sfx-035",
+   "label": "the giant tower appears",
+   "role": "hit",
+   "t": 49.083,
+   "start": 49.073,
+   "layer": false,
+   "texture": false,
+   "margin_db": 53.7,
+   "share": 1.0,
+   "margin_wo_bed_db": 53.7,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    2320,
+    2700
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.2,
+    "quiet": 0.8
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-036",
+   "label": "MARGE 250 € lights up",
+   "role": "click",
+   "t": 51.333,
+   "start": 51.31,
+   "layer": false,
+   "texture": false,
+   "margin_db": 2.5,
+   "share": 0.06,
+   "margin_wo_bed_db": 2.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    9500,
+    12000
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.95,
+    "quiet": 0.05
+   },
+   "class": "marginal"
+  },
+  {
+   "id": "sfx-037",
+   "label": "cut to the screens",
+   "role": "whoosh",
+   "t": 52.567,
+   "start": 52.297,
+   "layer": false,
+   "texture": false,
+   "margin_db": 18.9,
+   "share": 1.0,
+   "margin_wo_bed_db": 18.9,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    400,
+    510
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.82,
+    "quiet": 0.18
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-038",
+   "label": "the red candle drops",
+   "role": "whoosh",
+   "t": 53.637,
+   "start": 53.487,
+   "layer": false,
+   "texture": false,
+   "margin_db": 10.6,
+   "share": 0.78,
+   "margin_wo_bed_db": 10.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    0,
+    100
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.6,
+    "quiet": 0.4
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-039",
+   "label": "the coin tower collapses",
+   "role": "coin",
+   "t": 56.887,
+   "start": 56.537,
+   "layer": false,
+   "texture": false,
+   "margin_db": 16.6,
+   "share": 0.92,
+   "margin_wo_bed_db": 16.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    6400,
+    7700
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.99,
+    "original": 0.0,
+    "quiet": 0.01
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-040",
+   "label": "collapse weight: metal",
+   "role": "hit",
+   "t": 56.887,
+   "start": 56.877,
+   "layer": false,
+   "texture": false,
+   "margin_db": 21.2,
+   "share": 0.91,
+   "margin_wo_bed_db": 21.2,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    510,
+    630
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.8,
+    "original": 0.19,
+    "quiet": 0.01
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-041",
+   "label": "the coin tower collapses (layer)",
+   "role": "coin",
+   "t": 56.927,
+   "start": 56.357,
+   "layer": false,
+   "texture": false,
+   "margin_db": 33.6,
+   "share": 0.98,
+   "margin_wo_bed_db": 33.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    9500,
+    12000
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.5,
+    "original": 0.01,
+    "quiet": 0.49
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-042",
+   "label": "alarm: the red beacon",
+   "role": "foley",
+   "t": 57.217,
+   "start": 57.167,
+   "layer": false,
+   "texture": false,
+   "margin_db": 27.7,
+   "share": 0.98,
+   "margin_wo_bed_db": 27.7,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    1080,
+    1270
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.96,
+    "original": 0.02,
+    "quiet": 0.02
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-043",
+   "label": "out of the arcade",
+   "role": "whoosh",
+   "t": 58.733,
+   "start": 58.643,
+   "layer": false,
+   "texture": false,
+   "margin_db": 35.0,
+   "share": 0.88,
+   "margin_wo_bed_db": 35.0,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    510,
+    630
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.56,
+    "quiet": 0.44
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-044",
+   "label": "inset slides in",
+   "role": "whoosh",
+   "t": 61.133,
+   "start": 61.023,
+   "layer": false,
+   "texture": false,
+   "margin_db": 38.5,
+   "share": 0.93,
+   "margin_wo_bed_db": 38.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    2700,
+    3150
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 0.66,
+    "quiet": 0.34
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-045",
+   "label": "leverage slider to ×100 (TBZ tap)",
+   "role": "click",
+   "t": 61.825,
+   "start": 61.751,
+   "layer": false,
+   "texture": false,
+   "margin_db": -5.2,
+   "share": 0.0,
+   "margin_wo_bed_db": -5.2,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    7700,
+    9500
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 1.0,
+    "quiet": 0.0
+   },
+   "class": "masked"
+  },
+  {
+   "id": "sfx-046",
+   "label": "line 18: leverage slider back down to ×5 (doc: « Clic. »)",
+   "role": "click",
+   "t": 66.1,
+   "start": 65.959,
+   "layer": false,
+   "texture": false,
+   "margin_db": 11.7,
+   "share": 0.81,
+   "margin_wo_bed_db": 11.7,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    2000,
+    2320
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 1.0,
+    "quiet": 0.0
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-047",
+   "label": "cut to the question",
+   "role": "whoosh",
+   "t": 66.6,
+   "start": 66.53,
+   "layer": false,
+   "texture": false,
+   "margin_db": 13.6,
+   "share": 0.96,
+   "margin_wo_bed_db": 13.6,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    200,
+    300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.0,
+    "original": 1.0,
+    "quiet": 0.0
+   },
+   "class": "clear"
+  },
+  {
+   "id": "sfx-048",
+   "label": "CTA banner + 👇",
+   "role": "click",
+   "t": 72.243,
+   "start": 72.232,
+   "layer": false,
+   "texture": false,
+   "margin_db": 11.5,
+   "share": 0.37,
+   "margin_wo_bed_db": 11.5,
+   "bed_cost_db": 0.0,
+   "band_hz": [
+    4400,
+    5300
+   ],
+   "masked_by": {
+    "bed": 0.0,
+    "cues": 0.81,
+    "original": 0.18,
+    "quiet": 0.01
+   },
+   "class": "clear"
+  }
+ ],
+ "gain_db": -1.7,
+ "spl_full_scale": 80.0,
+ "offset_db": 0.0
+}
