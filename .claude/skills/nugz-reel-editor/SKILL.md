@@ -18,6 +18,7 @@ skill if they differ. Bundled here:
 - `scripts/takes.py` — block transcript → takes found by their slates, the kept take per line, checked against the script
 - `scripts/safe_zone.py` — TikTok / Reels / Shorts dead zones: spec, overlay, contact sheet, box checker
 - `scripts/drive_fetch.sh` — download a big video from Drive (link-shared) into `original/<reel>/`, read-only
+- `scripts/upload_master.sh` — the encode settings of the file that gets posted, and the check that a file meets them
 - `references/script_doc.md` (read before planning), `references/safe_zones.md` (before placing any
   text), `references/da_and_sound.md` (before the animation, caption and sound passes)
 
@@ -85,6 +86,13 @@ skill if they differ. Bundled here:
 - Reuse the repo's renderer code (`scripts/edit_v2.py`: tone-map, crops, caption drawing, Grid and
   Arcade scene renderers) by copying it into a per-reel script (`scripts/edit_<reel>.py`) driven by
   the new cut list — the old script is hard-wired to the first reel's timeline.
+- **Encode the picture as the upload master from the start**: in the renderer's ffmpeg call, replace
+  the old `-crf 16 -preset medium` with the arguments printed by `upload_master.sh args` (CRF 12,
+  slow, 25 Mb/s cap, 2 s GOP, aq-mode 3, BT.709). TikTok, Reels and Shorts all re-compress the upload;
+  the richer the file they get, the less they damage it, and our black backgrounds, dot grids and
+  neon haze are what their encoders turn into blocks first. The quality has to exist in the render:
+  re-encoding an 8 Mb/s file at 20 Mb/s adds nothing (the script refuses to). The sound mix then
+  copies this video stream untouched (Real SFX `mix.py` does).
 
 ## 4. Sound
 
@@ -101,11 +109,17 @@ Before showing anything:
 - every on-screen number equals the doc's fact-check section; no broker name or logo;
 - `safe_zone.py boxes` = 0 violations and the overlay sheet looked at;
 - sound: critique PASS, SFX-under-voice measurement, −14 LUFS, true peak ≤ −1 dBTP;
+- `upload_master.sh check FINAL.mp4` → UPLOAD MASTER OK (1080×1920, 30 fps CFR, H.264 High ≥ 15 Mb/s,
+  SDR BT.709, AAC 48 kHz, faststart);
 - a final contact sheet + a Gemini review when the quota allows (trust it on voice/music/pacing only).
 
 Deliver `exports/<reel>/<reel>_vN.mp4` with `SendUserFile`, plus a short note: what the doc asked
 and was done, takes chosen where it was a judgement call, anything not done and why, and the CC BY
-credit line for the description. Offer to upload it into the reel's Drive folder (`create_file` with
+credit line for the description. Add the posting reminder, because most quality is lost there: post
+this exact file (never a copy passed through WhatsApp / Messenger), on Wi-Fi; Instagram *Settings →
+Data usage and media quality → Upload at highest quality* ON (off by default); TikTok *More options →
+Allow high-quality uploads*; no text or filter added in the apps; the HD version can take a few
+minutes to appear after posting. Offer to upload it into the reel's Drive folder (`create_file` with
 the folder as parent and a file reference) — do it when the user says yes. Commit the scripts,
 cut list, sound folder and analysis (never media) and push to the session branch.
 
