@@ -97,6 +97,19 @@ container with `bash scripts/setup_sound_tools.sh`. Workflow for every reel's SF
 Every sound must be caused by something on screen (tokens = real coins, joystick = a real stick click).
 Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).
 
+**Lessons from the user's v3 brief for « Levier ESMA » (2026-12-21):**
+- New animation style « Stage » (see the styles table below) replaced Arcade for this reel; captions in the style of
+  https://www.instagram.com/reel/DgWv0rNBAjC/: Plus Jakarta Sans ExtraBold white, the key word in a `#f4c430` selection
+  box (dark text, corner handles); word cards in Unbounded ExtraBold (fonts + OFL in `assets/fonts/`).
+- Split screen « animation on top, face below »: two 1080×960 halves, a 4 px `#f4c430` seam at y 960, captions centred
+  on the seam. It needs takes filmed facing the camera: here lines 6–11 and 14–15 were shot from behind (voice-off), so
+  the user chose full-screen animation there. Check the angle of every take before promising a layout, and ask.
+- "The mic sounds saturated": the recording was clean (kept takes peak −19.5 dBFS, no flat tops, no extra HF on loud
+  frames); the grit came from the chain. A fast compressor (5 ms / 60 ms) adds ~1 % THD on a 140 Hz voice, a 2 ms / 40 ms
+  limiter more when pushed. `voice_master.py chain --preset lav3 --gain 26 --post-gain 11`: gentle 2:1 (20 / 250 ms),
+  phase rotator (4 allpasses at 300 Hz, −2.1 dB peaks), slow limiter (5 / 150 ms): THD 0.28 % vs 1.36 %, louder
+  (−14.7 vs −15.2 LUFS), echo still off. Measure THD on a voice-like tone and the limiter's workload before shipping a chain.
+
 ## Animation styles — ALWAYS ask which one when the user adds a new video
 
 When a new raw video arrives, ask the user which animation style to use (list the names
@@ -107,6 +120,7 @@ below with one line each) before building the animation scenes. Everything else 
 |---|---|---|---|
 | **Grid** | Black background with a `#f4c430` dot grid; minimalist white glowing line icons, charts and outlined containers; one idea per shot. | Silence Capital — https://vm.tiktok.com/ZN8arWp6T/ | `scripts/edit_v2.py` (default, `ANIM_STYLE=grid`). Example: `exports/v3/` |
 | **Arcade** | **Real 3D** (not flat drawings), like an old arcade machine: an original cute mascot (blue mini arcade cabinet, CRT face with pixel eyes, coin slot on its head) in glass display cases with thick neon edges (blue = neutral, red = refused, green = OK) on a navy stage with blue perspective laser lines and haze; gold arcade tokens as money, arcade joystick as leverage. Numbers and text are overlays in an arcade pixel font (Press Start 2P) with CRT glow and scanlines, arcade HUD on top (1UP, COMPTE…). | iv2fi — https://www.instagram.com/reel/DgLK1eZhEkS/ (made with hum.studio: Claude agents + AI-generated 3D images/video, motion-graphics overlays) | HeliosGen: one keyframe per beat with `nano-banana-pro` (later keyframes use the first as `refs` to keep the mascot), animated with `kling-3.0` (1080p, no sound). Plan template: `assets/styles/arcade/heliosgen_plan_levier.json`, mascot: `assets/styles/arcade/mascot_reference.jpg`. Then `ANIM_STYLE=arcade ARCADE_DIR=<clips> scripts/edit_v2.py`. Cost ≈ 18 credits per keyframe + ≈ 20 credits per second of Kling. Example: `exports/v4_arcade/` |
+| **Stage** | Coded 2.5D motion design on a deep navy stage: a `#f4c430` perspective floor grid and floating `#f4c430` dust dots, glowing outline stick figure, gold coin stacks (money), outlined blocks with gradient fill (account / margin / position size, heights to scale), line charts that draw, calendar-style badges (coloured header + white body), ❌ / ✅ round marks, a burst on the payoff number. Headline block: small letter-spaced kicker (Unbounded SemiBold) over one huge number (Unbounded ExtraBold), a pill under it (Plus Jakarta Sans, `#f4c430` outline). Red = loss / refused, green = OK, `#f4c430` = neutral. | https://www.instagram.com/reel/DgnBMs0OMoL/ (frame by frame at 1 fps, 2026-12-21) | `scripts/stage_anim.py` (helpers, canvases `panel` 1080×960 for the top of a split screen and `full` 1080×1920 with objects ×1.3), drawn per beat on the voice's word times in the edit script (`scripts/edit_levier_esma_v3.py`: `draw1`, `draw4`, `panel`). Nothing paid. Example: `exports/levier_esma/levier_esma_v3.mp4` |
 
 To add a style: give it a short name, add a row here, and add a `scene_anim_<name>` renderer
 selected by `ANIM_STYLE` in the edit script. Study a reference frame by frame (1 fps) before naming it:

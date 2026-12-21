@@ -4,12 +4,15 @@
 # Needs: bash scripts/setup_sound_tools.sh once; exports/levier_esma/picture.mp4 + voice_lav2.wav
 # (scripts/edit_levier_esma.py, then scripts/voice_master.py chain voice_raw.wav voice_lav2.wav --preset lav2 --gain 26 --post-gain 7);
 # v1 (sound_v1, voice_lav.wav, preset lav, post-gain 6) is in git history at commit 6b5ac26.
+# v3: PICTURE=exports/levier_esma/picture_v3.mp4 TIMELINE=exports/levier_esma/timeline_v3.json
+#     VOICE_WAV=exports/levier_esma/voice_lav3.wav (preset lav3 --gain 26 --post-gain 11) bash scripts/sfx_levier_esma.sh \
+#     analysis/levier_esma/sound_v3 exports/levier_esma/levier_esma_v3.mp4   (= scripts/sfx_levier_esma_v3.sh)
 # the Mixkit music in $SFX_LIBRARY/mixkit/music_cbpd_400.mp3 (https://assets.mixkit.co/music/400/400.mp3);
 # the user's TBZ pack in original/SCRIPT_LEVIER_ESMA/sfx_user/.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; cd "$REPO"
 SOUND="${1:-analysis/levier_esma/sound_v2}"; OUT="${2:-exports/levier_esma/levier_esma_v2.mp4}"
-export SFX_LIBRARY="${SFX_LIBRARY:-$HOME/sfx_library}" PICTURE="$REPO/exports/levier_esma/picture.mp4"
+export SFX_LIBRARY="${SFX_LIBRARY:-$HOME/sfx_library}" PICTURE="${PICTURE:-$REPO/exports/levier_esma/picture.mp4}"
 SKILL="$HOME/.claude/skills/real-sfx"; TOP="$(mktemp -d)"; export WORK="$TOP"
 grep -h '"url"' "$SOUND/library_manifest.jsonl" > "$WORK/dl.jsonl" 2>/dev/null || true
 [ -s "$WORK/dl.jsonl" ] && python3 -I scripts/restore_sfx_library.py "$WORK/dl.jsonl" "$SFX_LIBRARY" >/dev/null

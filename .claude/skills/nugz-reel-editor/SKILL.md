@@ -1,6 +1,6 @@
 ---
 name: nugz-reel-editor
-description: Edit a nugz finance reel (9:16 TikTok / Instagram Reels / YouTube Shorts) from the raw takes in a Google Drive folder named after the reel and the team's script Google Doc whose margin comments (🎬 PLAN, 🎭 JEU, 🗣️ VOIX, ✂️ MONTAGE) are the edit brief - find the spoken slates "Ligne X, prise Y" and "garde", keep the right takes, put the lines back in script order with the right angle, add the AI explainer animations (Grid or Arcade style), word cards, @planfomo-style captions placed inside the three apps' safe zones, the remastered voice and real-recorded SFX, then check and deliver. Use this whenever the user drops or mentions new rushes, a brut / raw video, a Drive folder for a reel, a script doc to edit from, a new nugz / trading / leverage reel, or asks to re-edit, re-cut, caption, animate or fix the dead zone / safe zone of a reel - even if they only say "the new video is in Drive" or "edit this one like the last".
+description: Edit a nugz finance reel (9:16 TikTok / Instagram Reels / YouTube Shorts) from the raw takes in a Google Drive folder named after the reel and the team's script Google Doc whose margin comments (🎬 PLAN, 🎭 JEU, 🗣️ VOIX, ✂️ MONTAGE) are the edit brief - find the spoken slates "Ligne X, prise Y" and "garde", keep the right takes, put the lines back in script order with the right angle, add the AI explainer animations (Grid, Arcade or Stage style), word cards, @planfomo-style captions placed inside the three apps' safe zones, the remastered voice and real-recorded SFX, then check and deliver. Use this whenever the user drops or mentions new rushes, a brut / raw video, a Drive folder for a reel, a script doc to edit from, a new nugz / trading / leverage reel, or asks to re-edit, re-cut, caption, animate or fix the dead zone / safe zone of a reel - even if they only say "the new video is in Drive" or "edit this one like the last".
 ---
 
 # nugz reel editor
@@ -38,7 +38,7 @@ skill if they differ. Bundled here:
    link – Viewer"; if it reports a login page, ask the user to share the folder by link (they can
    turn it off afterwards) — do not change the sharing yourself. Originals stay read-only, never in
    git (`.gitignore`); record their SHA-256. Images can come through `download_file_content`.
-4. **Ask before building** (one message, short): which **animation style** (list Grid and Arcade,
+4. **Ask before building** (one message, short): which **animation style** (list Grid, Arcade and Stage,
    one line each, from `CLAUDE.md`), and for Arcade the paid-generation budget (HeliosGen rule: ask
    above 4 generations, any 4K or ≥ 15 s shot). Also ask anything the doc leaves truly open (e.g.
    a hook variant B/C was filmed too). Everything else follows the doc and the DA — don't ask.
@@ -174,3 +174,5 @@ starts from it.
 | « Line 18, keep it, the video has no sense without it » | the « ligne coupable » dropped without asking | ask before dropping a line that carries the argument |
 | SFX too loud vs the voice (reel 1, v7) | effects at the voice's level | no effect within ~7 dB of the mix while the voice talks (`sfx_vs_voice.py`) |
 | Captions under the apps' buttons (reel 1, v2–v8) | captions at y 1470–1830 | safe zones, `safe_zone.py boxes` = 0 |
+| « The mic sounds saturated » (Levier ESMA v2) | not the mic (clean recording): a fast compressor (5 / 60 ms) and a fast limiter (2 / 40 ms) distorting each pitch cycle, voice squashed flat | `lav3` chain (gentle 2:1, phase rotator, slow limiter); measure THD on a voice-like tone and the limiter's workload, not only LUFS |
+| « Screen separated, face below, animation above » (v3) on lines shot from behind | the layout needs front-facing takes | check each take's angle first; full-screen animation where there is no face (ask) |

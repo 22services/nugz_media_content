@@ -25,7 +25,8 @@ SOUND, WORK = sys.argv[1], sys.argv[2]
 LIB = os.environ.get("SFX_LIBRARY", os.path.expanduser("~/sfx_library"))
 SR = 48000
 os.makedirs(SOUND, exist_ok=True); os.makedirs(WORK, exist_ok=True)
-TL = json.load(open(os.path.join(ROOT, "exports/levier_esma/timeline.json")))
+TL = json.load(open(os.path.join(ROOT, os.environ.get("TIMELINE", "exports/levier_esma/timeline.json"))))
+STAGE = any(it["scene"] == "stage1" for it in TL["items"])           # v3 picture (scripts/edit_levier_esma_v3.py)
 TOTAL = TL["total_s"]; N = int(round(TOTAL * SR))
 ITEM = {it["seg"]: it for it in TL["items"] if "seg" in it}
 
@@ -214,6 +215,56 @@ C = [  # (t, label, file, role, gain_db, extra)
  (T("A19a"), "cut to the question", "air", "whoosh", -8, dict(anchor="peak")),
  (wt("A19c", "dis") - 0.05, "CTA banner + 👇", "btn", "click", -3, {}),
 ]
+if STAGE:   # v3: the « Stage » animations (coded) and the split screens; every cue is caused by an event drawn there
+    TM = lambda seg, tok, nth=0, d=0.0: wt(seg, tok, nth) + d
+    C = [c for c in C if c[0] < T("A03") + 0.01] + [
+     (T("A03"), "zoom-through into the split screen + beat drop (TBZ whoosh)", "whoosh_tbz", "whoosh", -5, dict(anchor="peak")),
+     (TM("A03", "30"), "« ×30 » pops in the panel (TBZ tap)", "tap_tbz", "click", -6, {}),
+     (T("A04"), "image 2 slides into the card", "bamboo", "whoosh", -3, dict(anchor="peak")),
+     (TM("A04", "400"), "« ×400 » pops, red (TBZ tap)", "tap_tbz", "click", -6, dict(same_source=True)),
+     (T("A05"), "split -> face", "wh1", "whoosh", -5, dict(anchor="peak")),
+     (T("A05c") - 0.02, "into « MARGE »: reverse swell", "swell1_hp", "whoosh", -5, dict(anchor="peak", fit_dur=0.55)),
+     (T("A05c"), "« MARGE » card: boom grave", "boom_hp", "hit", -3, dict(anchor="arrive")),
+     (T("A06"), "into the stage: DA flash", "flash2", "camera", -14, dict(anchor="arrive")),
+     (T("A06"), "into the stage: whoosh", "vs1", "whoosh", -11, dict(anchor="peak")),
+     (TM("A06", "500"), "5 coins drop onto the stage", "coins_small", "coin", 0, dict(anchor="arrive")),
+     (TM("A07", "0"), "« 0,20 LOT » block appears", "swipe", "whoosh", -6, dict(anchor="peak", pitch=2)),
+     (TM("A07", "20", 1), "the block grows to 20 000 €", "swish", "whoosh", -9, dict(anchor="peak")),
+     (T("A08"), "coins and block leave, the chart draws", "air", "whoosh", -10, dict(anchor="peak")),
+     (TM("A08", "stop"), "red STOP line appears (TBZ tap)", "tap_tbz", "click", -2, dict(same_source=True)),
+     (T("A09"), "COMPTE block rises", "wh26", "whoosh", -7, dict(anchor="peak")),
+     (TM("A09", "667"), "MARGE block rises above the account", "wh39", "whoosh", -8, dict(anchor="peak")),
+     (TM("A09", "refus"), "❌ REFUSÉ: the same error as the hook", "error", "error", -4, dict(anchor="arrive", same_source=True)),
+     (TM("A09", "refus"), "❌ REFUSÉ: steel impact (TBZ)", "steel_tbz", "hit", -8, dict(anchor="arrive", highpass=140, same_source=True)),
+     (T("A10"), "LEVIER ×400 replaces ×30", "vs5", "whoosh", -6, dict(anchor="peak")),
+     (TM("A10", "50"), "the margin block shrinks to 50 €", "swish02", "whoosh", -8, dict(anchor="peak", pitch=3)),
+     (TM("A10", "suffisent"), "✅ ordre accepté (click)", "btn", "click", -2, {}),
+     (T("A11"), "the two charts appear", "swish03", "whoosh", -7, dict(anchor="peak")),
+     (TM("A11", "mouvement"), "tic 1: même mouvement (both lines start)", "tick", "click", 0, {}),
+     (TM("A11", "gain"), "tic 2: même gain", "tick", "click", 0, dict(same_source=True)),
+     (TM("A11", "perte"), "tic 3: même perte (lines turn red)", "tick", "click", 0, dict(pitch=-2, same_source=True)),
+     (T("A12a"), "stage -> face", "double", "whoosh", -8, dict(anchor="peak", pitch=-1)),
+     (card["t0"] - 0.02, "into « SEULE LA MARGE CHANGE »: swell", "swell4_hp", "whoosh", -6, dict(anchor="peak")),
+     (card["t0"], "card slam: short impact", "stamp_hp", "hit", -4, dict(anchor="arrive")),
+     (T("A13"), "line 13: whoosh grave + light goes down (TBZ)", "whoosh_tbz", "whoosh", -5, dict(anchor="peak", pitch=-5, lowpass=2600)),
+     (T("A14"), "into the stage: whoosh", "wind", "whoosh", -6, dict(anchor="peak")),
+     (T("A14") + 0.2, "×400 badge pops (TBZ tap)", "tap_tbz", "click", -4, dict(same_source=True)),
+     (TM("A14", "lot"), "the 1-lot block towers over the 0,20 lot", "thunder", "hit", -7, dict(anchor="arrive", highpass=180)),
+     (TM("A14", "pour"), "10 coins land (the 500 €)", "coins_small", "coin", -2, dict(anchor="arrive", same_source=True)),
+     (TM("A14", "250"), "MARGE 250 €: bracket on 5 coins", "button", "click", -2, {}),
+     (T("A15a"), "LE MARCHÉ BOUGE: the coins slide left", "wh39", "whoosh", -7, dict(anchor="peak", same_source=True)),
+     (TM("A15a", "0", 0, 0.06), "the red chart line drops", "swing", "whoosh", -4, dict(anchor="peak", pitch=-4)),
+     (TM("A15b", "perds", 0, 0.1), "5 coins fall off the stack", "crown", "coin", 1, dict(anchor="arrive")),
+     (TM("A15b", "perds", 0, 0.14), "5 coins fall (layer)", "coins_drop", "coin", 6, dict(anchor="arrive")),
+     (TM("A15b", "perds"), "−250 €: red burst (metal weight)", "metal", "hit", -10, dict(anchor="arrive", max_dur=1.6, fade_out=0.5)),
+     (TM("A15b", "moitie", 0, 0.25), "« −50 % » badge stamps in", "stamp_hp", "hit", -8, dict(anchor="arrive", same_source=True)),
+     (T("A16"), "stage -> face", "swish02", "whoosh", -8, dict(anchor="peak", same_source=True)),
+     (T("A17"), "split screen: the slider panel arrives", "swish", "whoosh", -7, dict(anchor="peak", same_source=True)),
+     (TM("A17", "maitrise"), "the slider runs up to ×100 (TBZ tap)", "tap_tbz", "click", 0, dict(same_source=True)),
+     (TM("A17", "fond", 0, -0.05), "line 18: back down to ×5 (doc: « Clic. »)", "stick", "click", 0, {}),
+     (T("A19a"), "cut to the question", "air", "whoosh", -8, dict(anchor="peak", same_source=True)),
+     (wt("A19c", "dis") - 0.05, "CTA banner + 👇", "btn", "click", -3, dict(same_source=True)),
+    ]
 cues = []
 for t, label, k, role, gdb, extra in C:
     c = {"t": round(t, 3), "label": label, "file": "${SFX_LIBRARY}/" + F[k], "role": role, "gain_db": gdb}
@@ -223,11 +274,12 @@ json.dump(sheet, open(os.path.join(SOUND, "cue_sheet.json"), "w"), indent=1, ens
 
 # ---------------------------------------------------------------- manifest (licences, authors)
 ov, known = {}, {}
-for line in open(os.path.join(LIB, "openverse/openverse_manifest.jsonl")):
-    m = json.loads(line); ov[m["id"][:8]] = m
-for v in sorted(os.listdir(os.path.join(ROOT, "analysis"))):          # files the earlier reels already credited
+if os.path.exists(os.path.join(LIB, "openverse/openverse_manifest.jsonl")):     # absent after a restore: the
+    for line in open(os.path.join(LIB, "openverse/openverse_manifest.jsonl")):     # frozen manifests cover every file
+        m = json.loads(line); ov[m["id"][:8]] = m
+for v in sorted(os.listdir(os.path.join(ROOT, "analysis"))) + ["levier_esma/sound_v1", "levier_esma/sound_v2"]:   # already credited
     mf = os.path.join(ROOT, "analysis", v, "library_manifest.jsonl")
-    if v.startswith("sound_v") and os.path.exists(mf):
+    if v.split("/")[-1].startswith("sound_v") and os.path.exists(mf) and os.path.abspath(os.path.dirname(mf)) != os.path.abspath(SOUND):
         for line in open(mf): m = json.loads(line); known[m["path"]] = m
 man = []
 for p in sorted({F[c[2]] for c in C}):                               # only the files the sheet uses

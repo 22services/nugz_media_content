@@ -75,8 +75,36 @@ PRESETS = {
         "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5",
         "alimiter=limit=0.89:level=false",
     ]),
+    # lav3: Levier ESMA v3, after the user's "the mic sounds saturated" on v2. The recording is NOT clipped (kept takes peak
+    # at -19.5 dBFS, no flat tops, no extra HF on loud frames); the grit came from the chain. Measured on a 140 Hz
+    # voice-like tone with a 4 Hz syllable envelope: lav2's fast first compressor (5 ms / 60 ms) adds 1.07 % THD, both
+    # compressors 1.36 %; a 2:1 compressor at 20 ms / 250 ms adds 0.21 %; the limiter at 5 ms / 150 ms 0.01 % even 4 dB
+    # into it (2 ms / 40 ms: 0.25 %). lav2 also flattened the voice: speech-frame loudness spread p90-p10 3.7 dB (crushed)
+    # vs 5.2 dB here. Same match EQ and expander as lav2 (echo kept off: decay -28.5 vs -27.2 dB/100 ms, tail -38.6 vs
+    # -37.5 dB), the 3/6/11 kHz boosts eased (+2/+1/+1.5 dB) and a lighter de-esser: sibilance p99 -3.6 vs -3.5 dB re speech.
+    # Use with --gain 26 --post-gain 10: about -14.6 LUFS (the mix master then adds ~0.5 dB, no work for its fast limiter);
+    # its own slow limiter acts on 6.5 % of the 10 ms frames, 1.2 dB median, 3.8 dB p95.
+    "lav3": ",".join([
+        "highpass=f=80:poles=2,highpass=f=80:poles=2",
+        # phase rotator (broadcast trick, phase only, no level or tone change): this voice's waveform is very asymmetric,
+        # peaks 15-22 dB over the local RMS; 4 allpasses at 300 Hz take 2.1 dB off the highest peak and 2.5 dB off the
+        # 99.5th percentile, so the limiter works less for the same loudness
+        "allpass=f=300:t=q:w=0.7,allpass=f=300:t=q:w=0.7,allpass=f=300:t=q:w=0.7,allpass=f=300:t=q:w=0.7",
+        "equalizer=f=100:t=q:w=1.0:g=-3",
+        "equalizer=f=160:t=q:w=1.0:g=-6",
+        "equalizer=f=280:t=q:w=1.2:g=-3",
+        "equalizer=f=480:t=q:w=1.0:g=-4",
+        "equalizer=f=2000:t=q:w=1.0:g=-2.5",
+        "equalizer=f=3000:t=q:w=0.8:g=2",
+        "equalizer=f=6000:t=q:w=1.0:g=1",
+        "highshelf=f=11000:g=1.5",
+        "deesser=i=0.3:m=0.5:f=0.55:s=o",
+        "acompressor=threshold=-26dB:ratio=2:attack=20:release=250:knee=6:makeup=2",     # gentle: no gain ripple per pitch cycle
+        "acompressor=threshold=-20dB:ratio=1.5:attack=50:release=500:knee=6:makeup=1",   # slow levelling between phrases
+        "alimiter=limit=0.84:attack=5:release=150:level=false",                          # catches peaks only, -1.5 dBFS so the mix master stays idle
+    ]),
 }
-EXPAND = {"lav2": dict(below=22.0, ratio=2.5, rng=16.0)}   # presets that end with the downward expander
+EXPAND = {"lav2": dict(below=22.0, ratio=2.5, rng=16.0), "lav3": dict(below=22.0, ratio=2.5, rng=16.0)}   # presets that end with the downward expander
 
 
 def expand(path, below=22.0, ratio=2.5, rng=16.0, att=0.003, rel=0.070, hold=0.040, look=0.006):
@@ -123,7 +151,10 @@ def raw(out):
 def chain(inp, out, preset, gain=0.0, post_gain=0.0):
     af = PRESETS[preset]
     if post_gain:   # make-up after the compressors, into the final limiter: what lets the master reach -14 LUFS at -1 dBTP
-        af = af.replace("alimiter=limit=0.89:level=false", f"volume={post_gain}dB,alimiter=limit=0.89:attack=2:release=40:level=false")
+        if "alimiter=limit=0.89:level=false" in af:   # v8 / lav / lav2, unchanged so their frozen masters rebuild
+            af = af.replace("alimiter=limit=0.89:level=false", f"volume={post_gain}dB,alimiter=limit=0.89:attack=2:release=40:level=false")
+        else:                                          # lav3 and later: the preset sets its own (slow) limiter
+            i = af.rindex("alimiter="); af = af[:i] + f"volume={post_gain}dB," + af[i:]
     run(["ffmpeg", "-v", "error", "-y", "-i", inp, "-af", (f"volume={gain}dB," if gain else "") + af, "-ac", "1", "-ar", str(SR),
          "-c:a", "pcm_s24le", out])
     if preset in EXPAND: expand(out, **EXPAND[preset])
