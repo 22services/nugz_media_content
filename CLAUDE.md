@@ -109,6 +109,10 @@ Credit the CC BY authors in the reel description (`analysis/audio_credits.md`).
   limiter more when pushed. `voice_master.py chain --preset lav3 --gain 26 --post-gain 11`: gentle 2:1 (20 / 250 ms),
   phase rotator (4 allpasses at 300 Hz, −2.1 dB peaks), slow limiter (5 / 150 ms): THD 0.28 % vs 1.36 %, louder
   (−14.7 vs −15.2 LUFS), echo still off. Measure THD on a voice-like tone and the limiter's workload before shipping a chain.
+  A blind Gemini test still rated « saturation » 6/10 for both lav2 and lav3 (the raw take, only amplified, 8/10):
+  the user's ears on a phone decide (`exports/levier_esma/voice_AB_v2_then_v3.m4a`, loudness-matched A/B).
+- Coded flat, dark scenes compress too well: at CRF 12 the picture was 11 Mb/s (under the 15 Mb/s upload-master floor);
+  `edit_levier_esma_v3.py` encodes at CRF 7 (`PIC_CRF`), 15.3 Mb/s. Check `upload_master.sh check` before the sound pass.
 
 ## Animation styles — ALWAYS ask which one when the user adds a new video
 

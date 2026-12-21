@@ -118,15 +118,17 @@ def configure(name):
     """Switch the drawing canvas (the helpers read these module globals at call time)."""
     global PH, FLOOR, KY, NY, PY, OBJ
     PH, FLOOR, KY, NY, PY = CANVAS[name]; OBJ = OBJS[name]
-def headline(lay, T, kicker=None, number=None, pill=None, t_num=0.0, col=WHITE, t_kick=None, t_pill=None, prev=None):
-    """kicker (letter-spaced caps) + number (pop-in at t_num; `prev` = the number it replaces, slid up and out)."""
+def headline(lay, T, kicker=None, number=None, pill=None, t_num=0.0, col=WHITE, t_kick=None, t_pill=None, prev=None, prev_out=None):
+    """kicker (letter-spaced caps) + number (pop-in at t_num; `prev` = the number it replaces, slid up and out at
+    `prev_out`, default t_num: pass the kicker's time when the kicker changes, so an old number never sits under a new title)."""
     if kicker:
         a = int(255 * ease_out((T - (t_kick if t_kick is not None else t_num - 0.1)) / 0.2))
         text_mm(lay, (W / 2, KY), kicker, F_NUM_S, fit(F_NUM_S, kicker, 26, 640), KICK, a, track=4, kind="kicker")
     if number:
-        p = (T - t_num) / 0.22
-        if prev and p < 1:
-            text_mm(lay, (W / 2, NY - 40 * ease_out(p)), prev[0], F_NUM, fit(F_NUM, prev[0], 92, 720), prev[1], int(255 * (1 - ease_out(p))), log=False)
+        p = (T - t_num) / 0.22; q = (T - (t_num if prev_out is None else prev_out)) / 0.22
+        if prev and q < 1:
+            text_mm(lay, (W / 2, NY - 40 * ease_out(q)), prev[0], F_NUM, fit(F_NUM, prev[0], 92, 720), prev[1], int(255 * (1 - ease_out(q))),
+                    log=q < 0)
         if p > 0:
             sz = fit(F_NUM, number, 92, 720); sc = 0.86 + 0.14 * back_out(p)
             text_mm(lay, (W / 2, NY + (24 * (1 - ease_out(p)) if prev else 0)), number, F_NUM, sz * sc, col,

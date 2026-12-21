@@ -275,10 +275,10 @@ def draw1(l, T):
             SA.headline(l, T, "IMAGINE", "500 €", pill="sur ton compte", t_num=m["t500"], col=DA, t_kick=t0_("A06"))
         elif T < t0_("A08"):
             SA.headline(l, T, "TA POSITION · EUR/USD", "0,20 LOT", pill="≈ 20 000 € d'exposition", t_num=m["t020"], col=WHITE,
-                        t_kick=t0_("A07"), t_pill=m["t20k"], prev=("500 €", DA))
+                        t_kick=t0_("A07"), t_pill=m["t20k"], prev=("500 €", DA), prev_out=t0_("A07"))
         else:
             SA.headline(l, T, "TON STOP", "−10 € MAX", pill="ta perte est limitée", t_num=m["t10"], col=RED, t_kick=t0_("A08"),
-                        t_pill=m["t10"] + 0.5, prev=("0,20 LOT", WHITE))
+                        t_pill=m["t10"] + 0.5, prev=("0,20 LOT", WHITE), prev_out=t0_("A08"))
         a_obj = 1 - ease_out((T - t0_("A08")) / 0.3)                       # account + position leave for the chart
         SA.stick(l, 320, "idle", DA, a=fade(T, t0_("A06")) * (1 - ease_out((T - t0_("A07")) / 0.3)), t=T)
         n = int(clamp((T - m["t500"]) / 0.6) * 5 + 0.999) if T >= m["t500"] else 0
@@ -291,16 +291,16 @@ def draw1(l, T):
             pts = chart_pts(150, 930, F - 430, F - 200, WAVE)
             SA.polyline(l, pts, ease((T - t0_("A08")) / 1.3), DA, a=fade(T, t0_("A08")))
             if T >= m["tstop"]:
-                SA.hline(l, F - 110, 150, 700, RED, a=fade(T, m["tstop"]), label="STOP −10 €")
+                SA.hline(l, F - 110, 150, 620, RED, a=fade(T, m["tstop"]), label="STOP −10 €")
     elif T < t0_("A11"):
         # ---- n°2: margin at ×30 (refused) vs ×400 (accepted), the account as the yardstick
         refused = T >= m["tref"]
         if T < t0_("A10"):
             SA.headline(l, T, "LEVIER ×30", "MARGE 667 €", pill="il te manque 167 €", t_num=m["t667"],
-                        col=RED if refused else WHITE, t_kick=m["t30"] - 0.1, t_pill=m["tpas"], prev=("−10 € MAX", RED))
+                        col=RED if refused else WHITE, t_kick=m["t30"] - 0.1, t_pill=m["tpas"], prev=("−10 € MAX", RED), prev_out=m["t30"] - 0.1)
         else:
             SA.headline(l, T, "LEVIER ×400", "MARGE 50 €", pill="ordre accepté", t_num=m["t50"], col=GREEN,
-                        t_kick=t0_("A10"), t_pill=m["tsuf"], prev=("MARGE 667 €", RED))
+                        t_kick=t0_("A10"), t_pill=m["tsuf"], prev=("MARGE 667 €", RED), prev_out=t0_("A10"))
         ga = ease_out((T - t0_("A09")) / 0.4); u = SA.OBJ; hc = 220 * u           # heights to scale: 500 € <-> 220 px x u
         SA.block(l, 320, 250, hc * ga, DA, a=ga, label="COMPTE", sub="500 €")
         SA.hline(l, F - hc, 170, 860, DA, a=0.55 * ga)
@@ -317,7 +317,7 @@ def draw1(l, T):
         # ---- n°3: the same position, side by side
         pill_t, pill = pick(T, [(m["tmv"], "même mouvement"), (m["tg"], "même gain"), (m["tp"], "même perte")])
         SA.headline(l, T, "MÊME POSITION", "0,20 LOT", pill=pill if T >= m["tmv"] else None, t_num=m["tpos"] - 0.2, col=WHITE,
-                    t_kick=t0_("A11") + 0.05, t_pill=pill_t, prev=("MARGE 50 €", GREEN))
+                    t_kick=t0_("A11") + 0.05, t_pill=pill_t, prev=("MARGE 50 €", GREEN), prev_out=t0_("A11"))
         a = fade(T, t0_("A11") + 0.1)
         for cx, lev in ((320, "×30"), (760, "×400")):
             x0, x1 = cx - 190, cx + 190
@@ -350,6 +350,8 @@ def draw4(l, T):
             SA.block(l, 320, 220, 100, DA, a=0.7 * a_bl, label="0,20 LOT", dashed=True, fill_a=25)
             SA.block(l, 700, 300, 500 * ease_out((T - m["tlot"]) / 0.7), DA, a=a_bl, label="1 LOT",
                      sub="100 000 €" if T >= m["t100"] else None, fill_a=80)
+        if m["t500"] <= T < m["tlot"] + 0.3:
+            SA.coins(l, 540, 10, a=fade(T, m["t500"], m["tlot"]), label="500 €")
         if T >= m["tpour"]:
             a_c = fade(T, m["tpour"]); hl = 5 if T >= m["t250"] else 0
             SA.coins(l, 540, 10, a=a_c, hl=hl, hl_col=WHITE, label="500 €")
@@ -362,7 +364,7 @@ def draw4(l, T):
     else:
         if T < t0_("A15b"):
             SA.headline(l, T, "LE MARCHÉ BOUGE", "−0,25 %", pill="contre toi", t_num=m["t025"], col=RED, t_kick=t0_("A15a"),
-                        t_pill=m["tcontre"], prev=("MARGE 250 €", DA))
+                        t_pill=m["tcontre"], prev=("MARGE 250 €", DA), prev_out=t0_("A15a"))
         elif T < m["tmoit"]:
             SA.headline(l, T, "TU PERDS", "−250 €", pill="0,25 % de 100 000 €", t_num=m["tperds"], col=RED, t_kick=m["tperds"] - 0.1,
                         t_pill=m["tperds"] + 0.35, prev=("−0,25 %", RED))
@@ -397,7 +399,7 @@ def card_crop(T):
     x0 = (iw - vw) * ease((t - 0.5) / (dur - 0.7))
     return LEV_IMG.crop((int(x0), 0, int(x0 + vw), ih)).filter(ImageFilter.UnsharpMask(2, 80, 2)), t
 def lev_value(T):
-    m = TM3; ks = [(t0_("A17"), 1), (m["tmait"], 1), (m["tmait"] + 0.6, 100), (m["tfond"] - 0.05, 100), (m["tfond"] + 0.45, 5), (end_("A17") + 1, 5)]
+    m = TM3; ks = [(t0_("A17"), 1), (m["tmait"], 1), (m["tmait"] + 0.6, 100), (m["tfond"] - 0.3, 100), (m["tfond"] + 0.08, 5), (end_("A17") + 1, 5)]
     ts = [k[0] for k in ks]; vs = [math.log(k[1]) for k in ks]
     return math.exp(float(np.interp(T, ts, vs)))
 def panel(T):
@@ -414,10 +416,10 @@ def panel(T):
         return base.convert("RGB")
     v = lev_value(T); col = RED if v > 30 else (GREEN if T > m["tfond"] else WHITE)
     SA.headline(l, T, "TON LEVIER", f"×{round(v)}", pill="c'est toi qui le règles" if T >= m["tfond"] else None, t_num=t0_("A17"), col=col,
-                t_kick=t0_("A17"), t_pill=m["tfond"] + 0.3)
+                t_kick=t0_("A17"), t_pill=m["tfond"] - 0.1)
     a = fade(T, t0_("A17"))
-    kx = SA.slider(l, W / 2, 640, v, 100, col=col if v > 1.05 else DA, a=a)
-    x30 = W / 2 - 350 + 700 * math.log(30) / math.log(100)            # the European cap on the same scale
+    kx = SA.slider(l, W / 2, 640, v, 100, col=col if v > 1.05 else DA, a=a, w=620)    # ×100 label ends at x < 900
+    x30 = W / 2 - 310 + 620 * math.log(30) / math.log(100)            # the European cap on the same scale
     d = ImageDraw.Draw(l)
     for yy in range(560, 615, 14): d.line(SA.S(x30, yy, x30, yy + 7), fill=DA + (int(220 * a),), width=3 * SA.SS)
     SA.text_mm(l, (x30, 540), "LIMITE UE ×30", SA.F_UI, 22, DA, int(255 * a), kind="label")
@@ -608,6 +610,9 @@ if __name__ == "__main__":
         args = subprocess.run(["bash", os.path.join(ROOT, ".claude/skills/nugz-reel-editor/scripts/upload_master.sh"), "args"],
                               capture_output=True, text=True).stdout.split()
         args = [a.replace("\\,", ",") for a in args]
+        # v3: the coded stage scenes are flat and dark: at CRF 12 x264 spends only ~11 Mb/s (under the 15 Mb/s upload-master
+        # floor), and those dark gradients / dust dots are what the apps' re-encode bands first -> CRF 7 (~16 Mb/s; CRF 8 gave 14.98)
+        args = [os.environ.get("PIC_CRF", "7") if a == "12" and args[i - 1] == "-crf" else a for i, a in enumerate(args)]
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                                 "-i", "-"] + args + ["-an", os.path.join(OUTDIR, "picture_v3.mp4")], stdin=subprocess.PIPE)
     for it in ITEMS:

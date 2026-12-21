@@ -145,13 +145,13 @@ F = {  # short name -> library path (relative to $SFX_LIBRARY); every one passed
  "air": "openverse/whoosh/ov_swosh_swoosh_whoosh_air_sound_free_high__f1dc6045.mp3", "swish02": "openverse/whoosh/ov_whoosh_swish_02_wav_e7225cc4.mp3",
  "collect": "openverse/coin/ov_money_collect_3_c2d17bd0.mp3", "floor": "openverse/coin/ov_coin_falling_on_floor_wav_6e85e52c.mp3",
  "crown": "openverse/coin/ov_half_crown_coin_fall_04d7177b.mp3", "cboom": "openverse/hit/ov_cinematic_boom_130730_06_wav_83623c61.mp3",
+ "tvclick": "openverse/glitch/ov_tv_click_on_or_off_flac_6d9ea51f.mp3",
  "metal": "openverse/hit/ov_horror_thriller_metallic_impact_1_mp3_7beec084.mp3", "flash2": "openverse/pop/ov_camera_flash_lift_d_wav_932c176e.mp3", "tick2": "openverse/tick/ov_clock_tick_tik_tak_815ccec4.mp3",
 }
 for k, p in F.items():
     if not os.path.exists(os.path.join(LIB, p)):
         alt = [q for q in os.listdir(os.path.join(LIB, os.path.dirname(p))) if q.startswith(os.path.basename(p)[:30])]
-        if not alt: sys.exit(f"missing {p}")
-        F[k] = os.path.join(os.path.dirname(p), alt[0])
+        F[k] = os.path.join(os.path.dirname(p), alt[0]) if alt else None    # only an error if a cue uses it (below)
 
 t_ouv = wt("A01", "ouvrir"); t_ban = t_ouv + 0.12                    # v2: banner 0.12 s after « ouvrir » (edit)
 # anim n°5 inset (edit's INSET_MAP): clip time 0 at A17, 1.5 on « maîtrise », 1.9 at « levier »+0.3, 2.65 at « fond »-0.05;
@@ -217,11 +217,11 @@ C = [  # (t, label, file, role, gain_db, extra)
 ]
 if STAGE:   # v3: the « Stage » animations (coded) and the split screens; every cue is caused by an event drawn there
     TM = lambda seg, tok, nth=0, d=0.0: wt(seg, tok, nth) + d
-    C = [c for c in C if c[0] < T("A03") + 0.01] + [
-     (T("A03"), "zoom-through into the split screen + beat drop (TBZ whoosh)", "whoosh_tbz", "whoosh", -5, dict(anchor="peak")),
+    C = [c for c in C if c[0] < T("A03") - 0.01] + [
+     (T("A03"), "zoom-through into the split screen + beat drop (TBZ whoosh)", "whoosh_tbz", "whoosh", -7, dict(anchor="peak")),
      (TM("A03", "30"), "« ×30 » pops in the panel (TBZ tap)", "tap_tbz", "click", -6, {}),
      (T("A04"), "image 2 slides into the card", "bamboo", "whoosh", -3, dict(anchor="peak")),
-     (TM("A04", "400"), "« ×400 » pops, red (TBZ tap)", "tap_tbz", "click", -6, dict(same_source=True)),
+     (TM("A04", "400"), "« ×400 » pops, red (switch click)", "tvclick", "click", -6, {}),
      (T("A05"), "split -> face", "wh1", "whoosh", -5, dict(anchor="peak")),
      (T("A05c") - 0.02, "into « MARGE »: reverse swell", "swell1_hp", "whoosh", -5, dict(anchor="peak", fit_dur=0.55)),
      (T("A05c"), "« MARGE » card: boom grave", "boom_hp", "hit", -3, dict(anchor="arrive")),
@@ -246,9 +246,10 @@ if STAGE:   # v3: the « Stage » animations (coded) and the split screens; ever
      (T("A12a"), "stage -> face", "double", "whoosh", -8, dict(anchor="peak", pitch=-1)),
      (card["t0"] - 0.02, "into « SEULE LA MARGE CHANGE »: swell", "swell4_hp", "whoosh", -6, dict(anchor="peak")),
      (card["t0"], "card slam: short impact", "stamp_hp", "hit", -4, dict(anchor="arrive")),
-     (T("A13"), "line 13: whoosh grave + light goes down (TBZ)", "whoosh_tbz", "whoosh", -5, dict(anchor="peak", pitch=-5, lowpass=2600)),
+     (T("A13"), "line 13: whoosh grave + light goes down (TBZ)", "whoosh_tbz", "whoosh", -9, dict(anchor="peak", pitch=-5, lowpass=2600)),
      (T("A14"), "into the stage: whoosh", "wind", "whoosh", -6, dict(anchor="peak")),
-     (T("A14") + 0.2, "×400 badge pops (TBZ tap)", "tap_tbz", "click", -4, dict(same_source=True)),
+     (T("A14") + 0.2, "×400 badge pops (flash pop)", "flash", "camera", -10, {}),
+     (TM("A14", "500"), "the 500 € coins appear", "collect", "coin", -6, {}),
      (TM("A14", "lot"), "the 1-lot block towers over the 0,20 lot", "thunder", "hit", -7, dict(anchor="arrive", highpass=180)),
      (TM("A14", "pour"), "10 coins land (the 500 €)", "coins_small", "coin", -2, dict(anchor="arrive", same_source=True)),
      (TM("A14", "250"), "MARGE 250 €: bracket on 5 coins", "button", "click", -2, {}),
@@ -261,10 +262,12 @@ if STAGE:   # v3: the « Stage » animations (coded) and the split screens; ever
      (T("A16"), "stage -> face", "swish02", "whoosh", -8, dict(anchor="peak", same_source=True)),
      (T("A17"), "split screen: the slider panel arrives", "swish", "whoosh", -7, dict(anchor="peak", same_source=True)),
      (TM("A17", "maitrise"), "the slider runs up to ×100 (TBZ tap)", "tap_tbz", "click", 0, dict(same_source=True)),
-     (TM("A17", "fond", 0, -0.05), "line 18: back down to ×5 (doc: « Clic. »)", "stick", "click", 0, {}),
+     (TM("A17", "fond", 0, -0.3), "line 18: back down to ×5 (doc: « Clic. »)", "stick", "click", 0, {}),
      (T("A19a"), "cut to the question", "air", "whoosh", -8, dict(anchor="peak", same_source=True)),
      (wt("A19c", "dis") - 0.05, "CTA banner + 👇", "btn", "click", -3, dict(same_source=True)),
     ]
+missing = sorted({k for _, _, k, *_ in C if F[k] is None})
+if missing: sys.exit(f"missing library files for: {missing}")
 cues = []
 for t, label, k, role, gdb, extra in C:
     c = {"t": round(t, 3), "label": label, "file": "${SFX_LIBRARY}/" + F[k], "role": role, "gain_db": gdb}
